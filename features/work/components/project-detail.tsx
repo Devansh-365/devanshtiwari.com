@@ -1,21 +1,43 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowLeftIcon, ArrowRightIcon, ExternalLinkIcon, GithubIcon, PlayIcon } from "lucide-react"
+import {
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChevronDownIcon,
+  CircleAlertIcon,
+  ExternalLinkIcon,
+  GithubIcon,
+  HammerIcon,
+  PlayIcon,
+  TrendingUpIcon,
+} from "lucide-react"
 import { Tag } from "@/components/ui/tag"
-import { Separator } from "@/components/ui/separator"
 import { ContactBar } from "@/components/contact/contact-bar"
+import { cn } from "@/lib/utils"
+import { toneAt, toneClass } from "@/lib/tones"
 import { ProjectThumbnail } from "./project-thumbnail"
 import { HighlightedText } from "./highlighted-text"
 import { StatusBadge } from "./status-badge"
 import { ProjectCanvasProbe } from "./project-canvas-probe"
-import type { WorkProject } from "../types/project"
+import { PageActions } from "@/components/content/blog/page-actions"
+import { getProjectMarkdown, workUrl } from "@/lib/work-markdown"
+import type { ProjectFlow, ProjectGlance, WorkProject } from "../types/project"
 import { WORK_PROJECTS } from "../data/projects"
+import { PROJECT_BLOG_LINKS } from "../data/project-blog-links"
 import { getTechIconUrl } from "../data/tech-icons"
 
-const PROJECT_BLOG_LINKS: Record<string, string> = {
-  freellm: "/blog/freellm-one-endpoint-five-providers",
-  metis: "/blog/how-i-validated-metis-before-writing-code",
-}
+// The story reads left to right; type weight rises toward the result.
+const STORY: Array<{
+  key: keyof ProjectGlance
+  label: string
+  icon: typeof CircleAlertIcon
+  text: string
+}> = [
+  { key: "problem", label: "Problem", icon: CircleAlertIcon, text: "text-muted-foreground" },
+  { key: "built", label: "What I built", icon: HammerIcon, text: "text-foreground/85" },
+  { key: "result", label: "Result", icon: TrendingUpIcon, text: "font-medium text-foreground" },
+]
 
 function getRelatedProjects(current: WorkProject, count = 3): WorkProject[] {
   const currentTech = new Set(current.tech)
@@ -31,6 +53,19 @@ function getRelatedProjects(current: WorkProject, count = 3): WorkProject[] {
   return scored.slice(0, count).map((s) => s.project)
 }
 
+/** Each project's own accent; falls back to the shared rotation by list position. */
+function projectTone(p: WorkProject) {
+  return p.tone ?? toneAt(Math.max(0, WORK_PROJECTS.findIndex((x) => x.slug === p.slug)))
+}
+
+function firstSentence(text: string) {
+  return (text.match(/^.*?[.!?](\s|$)/)?.[0] ?? text).trim()
+}
+
+function countWords(...parts: Array<string | undefined>) {
+  return parts.join(" ").split(/\s+/).filter(Boolean).length
+}
+
 function SectionHeading({ label }: { label: string }) {
   return (
     <h2 className="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -40,8 +75,27 @@ function SectionHeading({ label }: { label: string }) {
 }
 
 export function ProjectDetail({ project }: { project: WorkProject }) {
+  // Layer 1: the first four stats lead as big numbers; the rest wait in the write-up.
+  const leadStats = project.stats?.slice(0, 4) ?? []
+  const moreStats = project.stats?.slice(4) ?? []
+  // One size per row, so a long value doesn't leave its neighbours mismatched.
+  const leadSize = Math.max(0, ...leadStats.map((s) => s.value.length)) > 8 ? "text-3xl" : "text-4xl"
+  const features = project.features ?? []
+  const ops = project.operations
+
+  const writeupWords = countWords(
+    project.problem,
+    ...(project.highlights ?? []),
+    ...features.map((f) => f.description),
+    ...(ops?.items ?? []).map((i) => i.description),
+    features.length ? undefined : project.whatIBuilt
+  )
+  const readMinutes = Math.max(1, Math.round(writeupWords / 200))
+
+  // Everything inside picks up the project's tone through --tone
+  // (text-tone, bg-tone/10, bg-tone-wash). Brand stays for actions.
   return (
-    <>
+    <div className={toneClass(projectTone(project))}>
       {/* Back link */}
       <div className="flex items-center justify-between p-2 pl-4">
         <Link
@@ -89,34 +143,85 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
         </div>
       </div>
 
-      {/* Separator stripe */}
-      <div className="screen-line-top screen-line-bottom relative h-8 overflow-hidden">
-        <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,hsl(var(--line))_0,hsl(var(--line))_1px,transparent_0,transparent_50%)] [background-size:10px_10px]" />
-      </div>
+      <Hatch />
 
-      {/* Header */}
-      <div className="px-4">
-        <div className="screen-line-bottom flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">
+      {/* Header: what it is, in one line. Same shape as a blog post header,
+          including the Copy page / Open in AI menu. */}
+      <header className="px-4 pb-5 pt-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="font-serif text-4xl font-normal leading-[1.05] tracking-[-0.01em] sm:text-5xl">
             {project.title}
           </h1>
           {project.status && <StatusBadge status={project.status} />}
         </div>
-
-        <div className="flex items-center gap-2 py-2 font-mono text-sm text-muted-foreground">
-          <span>{project.role}</span>
-          <span>·</span>
-          <span>{project.company}</span>
-          <span>·</span>
-          <span>{project.period}</span>
-        </div>
-
-        <p className="pb-4 text-muted-foreground">
+        <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-foreground/80 text-pretty sm:text-[17px]">
           <HighlightedText text={project.oneLiner} />
         </p>
-      </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="font-mono text-xs text-muted-foreground">
+            {project.role} · {project.company} · {project.period}
+          </p>
+          <PageActions
+            kind="project"
+            slug={project.slug}
+            markdown={getProjectMarkdown(project)}
+            markdownUrl={`${workUrl(project.slug)}.md`}
+          />
+        </div>
+      </header>
 
-      {/* Thumbnail */}
+      {/* Layer 1: did it work? Big numbers before anything else. */}
+      {leadStats.length > 0 && (
+        <dl
+          className={cn(
+            "screen-line-top grid grid-cols-2 gap-px bg-line",
+            leadStats.length >= 4 && "sm:grid-cols-4",
+            leadStats.length === 3 && "sm:grid-cols-3"
+          )}
+        >
+          {leadStats.map((stat, i) => {
+            const value = (
+              <span
+                className={cn("block truncate font-serif leading-none tabular-nums", leadSize)}
+                title={stat.value}
+              >
+                {stat.value}
+              </span>
+            )
+            return (
+              // dt comes first for parsers; flex-col-reverse puts the number on top.
+              <div
+                key={stat.label}
+                className={cn(
+                  "flex min-w-0 flex-col-reverse bg-tone-wash px-4 py-5",
+                  // An odd last cell spans the row on phones instead of leaving a gap.
+                  leadStats.length % 2 === 1 && i === leadStats.length - 1 && "col-span-2 sm:col-span-1"
+                )}
+              >
+                <dt className="mt-2 font-mono text-[11px] leading-snug text-muted-foreground text-pretty">{stat.label}</dt>
+                <dd className="text-tone">
+                  {stat.url ? (
+                    <a
+                      href={stat.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block underline decoration-tone/30 decoration-1 underline-offset-[6px] transition-colors duration-200 hover:decoration-tone"
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
+      )}
+
+      {/* Layer 2: the story in three beats */}
+      {project.glance && <Story glance={project.glance} />}
+
       {project.thumbnail && (
         <div className="screen-line-top px-4 py-4">
           <ProjectThumbnail
@@ -129,137 +234,69 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
         </div>
       )}
 
-      {/* Stats */}
-      {project.stats && (
-        <div className="screen-line-top screen-line-bottom grid grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-4">
-          {project.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="min-w-0 overflow-hidden bg-background p-4"
-            >
-              {stat.url ? (
-                <a
-                  href={stat.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block truncate font-mono text-2xl font-semibold tracking-tight transition-opacity hover:opacity-70"
-                  title={stat.value}
-                >
-                  {stat.value}
-                </a>
-              ) : (
-                <p className="truncate font-mono text-2xl font-semibold tracking-tight">
-                  {stat.value}
-                </p>
-              )}
-              <p className="font-mono text-xs text-muted-foreground">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Highlights */}
-      {project.highlights && project.highlights.length > 0 && (
-        <>
-          <div className="px-4 py-6">
-            <SectionHeading label="Highlights" />
-            <ul className="space-y-2">
-              {project.highlights.map((highlight, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
-                >
-                  <span className="mt-0.5 font-mono text-xs text-muted-foreground/70">
-                    →
-                  </span>
-                  <span>
-                    <HighlightedText text={highlight} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mx-4">
-            <Separator />
-          </div>
-        </>
-      )}
-
-      {/* Problem */}
-      <div className="px-4 py-6">
-        <SectionHeading label="The Problem" />
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          <HighlightedText text={project.problem} />
-        </p>
-      </div>
-
-      <div className="mx-4">
-        <Separator />
-      </div>
-
-      {/* What I Built */}
-      <div className="px-4 py-6">
-        <SectionHeading label="What I Built" />
-        {project.features && project.features.length > 0 ? (
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-            {project.features.map((feature, i) => (
-              <div
-                key={i}
-                className="bg-background p-4 transition-colors hover:bg-card/40"
+      {/* Features as one-line tiles */}
+      {features.length > 0 && (
+        <section className="screen-line-top px-4 py-6">
+          <SectionHeading label="What it does" />
+          <ul
+            className={cn(
+              "grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line",
+              features.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"
+            )}
+          >
+            {features.map((feature, i) => (
+              <li
+                key={feature.title}
+                className="group relative bg-background p-4 transition-colors duration-200 ease-out hover:bg-tone-wash"
               >
-                <div className="mb-2 flex items-baseline gap-2">
-                  <span className="font-mono text-xs text-muted-foreground/60">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
-                    {feature.title}
-                  </h3>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  <HighlightedText text={feature.description} />
+                {/* Tone rule that draws in from the left on hover, as on the homepage. */}
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-tone transition-transform duration-300 ease-out-strong group-hover:scale-x-100"
+                />
+                <p className="font-mono text-[11px] text-tone">
+                  {String(i + 1).padStart(2, "0")}
                 </p>
-              </div>
+                <h3 className="mt-1 text-[15px] font-medium leading-snug text-foreground">
+                  {feature.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground text-pretty">
+                  {feature.short ?? firstSentence(feature.description)}
+                </p>
+              </li>
             ))}
-          </div>
-        ) : (
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            <HighlightedText text={project.whatIBuilt} />
+          </ul>
+        </section>
+      )}
+
+      {/* How it runs: step diagrams and guardrail chips */}
+      {ops && (
+        <section className="screen-line-top px-4 py-6">
+          <SectionHeading label={ops.heading} />
+          <p className="max-w-[62ch] text-sm leading-relaxed text-muted-foreground text-pretty">
+            <HighlightedText text={ops.intro} />
           </p>
-        )}
-      </div>
 
-      <div className="mx-4">
-        <Separator />
-      </div>
+          {ops.flows?.map((flow) => <Flow key={flow.title} flow={flow} />)}
 
-      <ProjectCanvasProbe
-        canvasUrl={project.canvasUrl}
-        canvasScreenshotUrl={project.canvasScreenshotUrl}
-        projectTitle={project.title}
-      />
-
-      {/* Architecture diagram placeholder */}
-      {project.architectureImage && (
-        <>
-          <div className="mx-4">
-            <Separator />
-          </div>
-          <div className="px-4 py-6">
-            <SectionHeading label="Architecture" />
-            <div className="overflow-hidden rounded-lg border border-line">
-              <Image
-                src={project.architectureImage}
-                alt={`${project.title} architecture`}
-                width={1200}
-                height={600}
-                className="w-full"
-                unoptimized
-              />
+          {ops.limits && ops.limits.length > 0 && (
+            <div className="mt-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                Guardrails
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {ops.limits.map((limit) => (
+                  <li
+                    key={limit}
+                    className="rounded-full border border-tone/25 bg-tone-wash px-2.5 py-1 font-mono text-[11px] text-foreground/80"
+                  >
+                    {limit}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-        </>
+          )}
+        </section>
       )}
 
       {/* Tech stack */}
@@ -311,38 +348,162 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
         )}
       </div>
 
+      {/* Layer 3: everything else, for readers who want depth. Still in the
+          HTML for search engines and LLMs, just folded away. */}
+      <details className="group screen-line-top">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 transition-colors duration-200 hover:bg-tone/[0.05] [&::-webkit-details-marker]:hidden">
+          <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-medium text-foreground">Read the full write-up</span>
+            <span className="font-mono text-xs text-muted-foreground">{readMinutes} min read</span>
+          </span>
+          <ChevronDownIcon className="h-4 w-4 shrink-0 text-tone transition-transform duration-200 group-open:rotate-180" />
+        </summary>
+
+        <div className="space-y-8 px-4 pb-8 pt-2">
+          <WriteupBlock label="The problem">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <HighlightedText text={project.problem} />
+            </p>
+          </WriteupBlock>
+
+          {project.highlights && project.highlights.length > 0 && (
+            <WriteupBlock label="Highlights">
+              <ul className="space-y-2">
+                {project.highlights.map((highlight, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+                    <span aria-hidden className="mt-0.5 font-mono text-xs text-tone">
+                      →
+                    </span>
+                    <span>
+                      <HighlightedText text={highlight} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </WriteupBlock>
+          )}
+
+          <WriteupBlock label="What I built">
+            {features.length > 0 ? (
+              <dl className="space-y-4">
+                {features.map((feature) => (
+                  <div key={feature.title}>
+                    <dt className="text-sm font-medium text-foreground">{feature.title}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      <HighlightedText text={feature.description} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                <HighlightedText text={project.whatIBuilt} />
+              </p>
+            )}
+          </WriteupBlock>
+
+          {ops && ops.items.length > 0 && (
+            <WriteupBlock label={ops.heading}>
+              <dl className="space-y-4">
+                {ops.items.map((item) => (
+                  <div key={item.title}>
+                    <dt className="flex flex-wrap items-baseline gap-x-2 text-sm font-medium text-foreground">
+                      {item.title}
+                      <span className="font-mono text-[11px] font-normal text-muted-foreground">
+                        {item.status}
+                      </span>
+                    </dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      <HighlightedText text={item.description} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </WriteupBlock>
+          )}
+
+          {moreStats.length > 0 && (
+            <WriteupBlock label="More numbers">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+                {moreStats.map((stat) => (
+                  <li key={stat.label}>
+                    {stat.url ? (
+                      <a
+                        href={stat.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-lg font-semibold text-tone transition-opacity hover:opacity-70"
+                      >
+                        {stat.value}
+                      </a>
+                    ) : (
+                      <p className="font-mono text-lg font-semibold text-tone">{stat.value}</p>
+                    )}
+                    <p className="font-mono text-[11px] text-muted-foreground">{stat.label}</p>
+                  </li>
+                ))}
+              </ul>
+            </WriteupBlock>
+          )}
+
+          {project.architectureImage && (
+            <WriteupBlock label="Architecture">
+              <div className="overflow-hidden rounded-lg border border-line">
+                <Image
+                  src={project.architectureImage}
+                  alt={`${project.title} architecture`}
+                  width={1200}
+                  height={600}
+                  className="w-full"
+                  unoptimized
+                />
+              </div>
+            </WriteupBlock>
+          )}
+
+          <ProjectCanvasProbe
+            canvasUrl={project.canvasUrl}
+            canvasScreenshotUrl={project.canvasScreenshotUrl}
+            projectTitle={project.title}
+          />
+        </div>
+      </details>
+
       {/* Related projects */}
       {(() => {
         const related = getRelatedProjects(project)
         if (related.length === 0) return null
         return (
-          <>
-            <div className="mx-4">
-              <Separator />
+          <div className="screen-line-top px-4 py-6">
+            <SectionHeading label="Related Projects" />
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
+              {related.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  href={`/work/${rel.slug}`}
+                  className={cn(
+                    toneClass(projectTone(rel)),
+                    "group relative flex flex-col gap-1.5 bg-background p-4 transition-colors duration-200 hover:bg-tone-wash"
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-tone transition-transform duration-300 ease-out-strong group-hover:scale-x-100"
+                  />
+                  <span className="flex items-center gap-2 font-mono text-sm font-medium text-foreground transition-colors group-hover:text-tone">
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-tone" />
+                    {rel.title}
+                  </span>
+                  <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    {rel.oneLiner}
+                  </span>
+                  <span className="mt-auto font-mono text-xs text-muted-foreground/60 transition-colors group-hover:text-muted-foreground">
+                    View project
+                  </span>
+                </Link>
+              ))}
             </div>
-            <div className="px-4 py-6">
-              <SectionHeading label="Related Projects" />
-              <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
-                {related.map((rel) => (
-                  <Link
-                    key={rel.slug}
-                    href={`/work/${rel.slug}`}
-                    className="group flex flex-col gap-1.5 bg-background p-4 transition-colors hover:bg-card/40"
-                  >
-                    <span className="font-mono text-sm font-medium text-foreground transition-colors group-hover:text-primary">
-                      {rel.title}
-                    </span>
-                    <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {rel.oneLiner}
-                    </span>
-                    <span className="mt-auto font-mono text-xs text-muted-foreground/60 transition-colors group-hover:text-muted-foreground">
-                      View project
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </>
+          </div>
         )
       })()}
 
@@ -351,6 +512,120 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
 
       {/* Footer spacer */}
       <div className="screen-line-top h-4 w-full" />
-    </>
+    </div>
+  )
+}
+
+function Hatch() {
+  return (
+    <div className="screen-line-top screen-line-bottom relative h-8 overflow-hidden">
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,hsl(var(--tone)/0.35)_0,hsl(var(--tone)/0.35)_1px,transparent_0,transparent_50%)] [background-size:10px_10px]" />
+    </div>
+  )
+}
+
+function Story({ glance }: { glance: ProjectGlance }) {
+  return (
+    <ol className="screen-line-top grid grid-cols-1 sm:grid-cols-3">
+      {STORY.map((beat, i) => {
+        const Icon = beat.icon
+        const last = i === STORY.length - 1
+        return (
+          <li
+            key={beat.key}
+            className={cn(
+              "relative px-4 py-5",
+              !last && "border-b border-line sm:border-b-0 sm:border-r"
+            )}
+          >
+            <h2
+              className={cn(
+                "flex items-center gap-2 font-mono text-[11px] font-normal uppercase tracking-[0.14em]",
+                beat.key === "result" ? "text-tone" : "text-muted-foreground"
+              )}
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-md border border-tone/25 bg-tone/10 text-tone">
+                <Icon aria-hidden className="h-3.5 w-3.5" />
+              </span>
+              {beat.label}
+            </h2>
+            <p className={cn("mt-2 text-[15px] leading-snug text-pretty", beat.text)}>
+              <HighlightedText text={glance[beat.key]} />
+            </p>
+
+            {/* Arrow on the divider: down on phones, right on wider screens */}
+            {!last && (
+              <span
+                aria-hidden
+                className="absolute -bottom-3 left-4 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-tone/30 bg-background text-tone sm:-right-3 sm:bottom-auto sm:left-auto sm:top-1/2 sm:-translate-y-1/2"
+              >
+                <ArrowDownIcon className="h-3 w-3 sm:hidden" />
+                <ArrowRightIcon className="hidden h-3 w-3 sm:block" />
+              </span>
+            )}
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+function Flow({ flow }: { flow: ProjectFlow }) {
+  return (
+    <div className="mt-7">
+      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h3 className="text-[15px] font-medium text-foreground">{flow.title}</h3>
+        {flow.status && (
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-success" />
+            {flow.status}
+          </span>
+        )}
+      </div>
+
+      {/* Vertical on phones, a left-to-right row on wider screens */}
+      <ol className="flex flex-col sm:grid sm:auto-cols-fr sm:grid-flow-col sm:gap-2">
+        {flow.steps.map((step, i) => {
+          const last = i === flow.steps.length - 1
+          return (
+            <li key={step.label} className="relative flex gap-3 pb-5 last:pb-0 sm:flex-col sm:gap-2 sm:pb-0">
+              {!last && (
+                <span
+                  aria-hidden
+                  className="absolute bottom-1 left-3 top-7 w-px bg-tone/30 sm:-right-1 sm:bottom-auto sm:left-7 sm:top-3 sm:h-px sm:w-auto"
+                />
+              )}
+              <span
+                className={cn(
+                  "relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px]",
+                  step.human
+                    ? "border-tone bg-tone text-background"
+                    : "border-tone/35 bg-tone-wash text-tone"
+                )}
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0 pt-0.5 sm:pt-0">
+                <p className={cn("text-sm font-medium leading-snug", step.human ? "text-tone" : "text-foreground")}>
+                  {step.label}
+                </p>
+                {step.detail && (
+                  <p className="mt-0.5 font-mono text-[11px] leading-snug text-muted-foreground">{step.detail}</p>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  )
+}
+
+function WriteupBlock({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <SectionHeading label={label} />
+      {children}
+    </section>
   )
 }

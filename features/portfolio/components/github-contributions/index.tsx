@@ -8,7 +8,8 @@ export function GitHubContributions() {
   const contributions = getGitHubContributions()
 
   return (
-    <Panel>
+    // Sage: the palette's "active / alive" color, same as the availability dot.
+    <Panel className="tone-sage">
       <h2 className="sr-only">GitHub Contributions</h2>
 
       <Suspense fallback={<GitHubContributionFallback />}>

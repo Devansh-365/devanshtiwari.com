@@ -1,8 +1,34 @@
 import type { Experience } from "../types/experiences"
 
 // Metis lives on /work as a side project case study, not here.
-// Experience is jobs only. Ordered by most-recent end date first.
+// GetAScraper is the exception: it is my full-time work since May 2026.
+// Ordered by most-recent end date first (ongoing first).
 export const EXPERIENCES: Experience[] = [
+  {
+    id: "getascraper",
+    companyName: "GetAScraper",
+    companyWebsite: "https://getascraper.com",
+    isCurrentEmployer: true,
+    positions: [
+      {
+        id: "1",
+        title: "Founder, Solo Engineer",
+        employmentPeriod: { start: "05.2026" },
+        employmentType: "Own product",
+        icon: "code",
+        description:
+          "Build and run 480+ public web scrapers on Apify for jobs, e-commerce, leads and real estate data. 60k+ runs a month with 99%+ success, rated 4.8+ across 140+ reviews. Scrapers ship with schedules, change-only monitoring and n8n templates, and some return RAG-ready chunks for AI pipelines.",
+        skills: [
+          "TypeScript",
+          "Playwright",
+          "Crawlee",
+          "Apify",
+          "n8n",
+          "Data Pipelines",
+        ],
+      },
+    ],
+  },
   {
     id: "osit",
     companyName: "OSIT",
@@ -23,7 +49,6 @@ export const EXPERIENCES: Experience[] = [
           "System Design",
           "Docker",
         ],
-        isExpanded: true,
       },
     ],
   },
@@ -86,7 +111,7 @@ export const EXPERIENCES: Experience[] = [
         employmentType: "Self-employed",
         icon: "code",
         description:
-          "50+ global clients. Closed projects worth 5-6 lakh. Built MVPs, validation products, and full platforms. At peak, earning close to 2 lakh per month.",
+          "50+ global clients. Built MVPs, validation products, and full platforms.",
         skills: [
           "React",
           "Next.js",

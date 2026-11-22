@@ -25,7 +25,7 @@ export function SkillCard({ skill }: { skill: AgentSkill }) {
         rel="noopener noreferrer"
         className="flex items-center gap-1.5"
       >
-        <h2 className="font-semibold leading-snug group-hover:text-primary">
+        <h2 className="font-semibold leading-snug group-hover:text-brand">
           {skill.name}
         </h2>
         <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100" />
@@ -42,7 +42,7 @@ export function SkillCard({ skill }: { skill: AgentSkill }) {
       >
         <span className="truncate">$ {skill.installCommand}</span>
         {copied ? (
-          <CheckIcon className="h-3.5 w-3.5 shrink-0 text-green-500" />
+          <CheckIcon className="h-3.5 w-3.5 shrink-0 text-success" />
         ) : (
           <CopyIcon className="h-3.5 w-3.5 shrink-0" />
         )}

@@ -9,7 +9,7 @@ export const unifyhq: WorkProject = {
     "Enterprise facility management platform. 471 API endpoints, 194 pages, 8 languages. Built in 26 days.",
   role: "Sole Engineer",
   company: "OSIT",
-  period: "Feb 2026 to Present",
+  period: "2026",
   thumbnail: "/work/unifyhq.png",
   highlights: [
     "471 API endpoints and 90 Prisma models shipped in 26 days as sole engineer",

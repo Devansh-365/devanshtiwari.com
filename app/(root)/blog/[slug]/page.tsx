@@ -11,6 +11,7 @@ import { MDXLayoutRenderer } from "@/components/content/mdx/MDXComponents"
 import PostLayout from "@/components/content/blog/post-layout"
 import { getViewCount } from "@/lib/views"
 import { ViewTracker } from "@/features/blog/components/view-tracker"
+import { getPostMarkdown } from "@/lib/blog-markdown"
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -80,6 +81,8 @@ export async function generateMetadata(
       },
       alternates: {
         canonical: frontMatter?.canonicalUrl || `${siteConfig.siteUrl}/blog/${slug}`,
+        // Advertise the plain-text copy to crawlers and agents.
+        types: { "text/markdown": `${siteConfig.siteUrl}/blog/${slug}.md` },
       },
     }
   } catch {
@@ -175,7 +178,14 @@ const BlogPostPage = async (props: BlogPostPageProps) => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
-      <PostLayout frontMatter={frontMatter} toc={toc} prev={prev} next={next} views={views}>
+      <PostLayout
+        frontMatter={frontMatter}
+        toc={toc}
+        prev={prev}
+        next={next}
+        views={views}
+        markdown={getPostMarkdown(slug) ?? undefined}
+      >
         <MDXLayoutRenderer mdxSource={mdxSource} />
       </PostLayout>
     </>

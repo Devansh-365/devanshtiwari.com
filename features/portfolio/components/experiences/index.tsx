@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { ChevronDownIcon } from "lucide-react"
 import { EXPERIENCES } from "../../data/experiences"
-import { Panel, PanelHeader, PanelNumber, PanelTitle } from "../panel"
+import { Panel, PanelHeader, PanelTitle } from "../panel"
 import { ExperienceItem } from "./experience-item"
 
 const MAX_VISIBLE = 4
@@ -16,10 +16,7 @@ export function Experiences() {
   return (
     <Panel id="experience">
       <PanelHeader>
-        <div className="flex items-baseline gap-3">
-          <PanelNumber>03</PanelNumber>
-          <PanelTitle>Experience</PanelTitle>
-        </div>
+        <PanelTitle>Experience</PanelTitle>
       </PanelHeader>
       <div className="pr-2 pl-4">
         {visible.map((experience) => (
@@ -29,7 +26,7 @@ export function Experiences() {
       {hasMore && !showAll && (
         <button
           onClick={() => setShowAll(true)}
-          className="screen-line-top flex w-full cursor-pointer items-center justify-center gap-1 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="screen-line-top flex w-full cursor-pointer items-center justify-center gap-1 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-brand"
         >
           Show {EXPERIENCES.length - MAX_VISIBLE} more
           <ChevronDownIcon className="h-4 w-4" />

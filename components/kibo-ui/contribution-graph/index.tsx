@@ -63,10 +63,10 @@ const DEFAULT_LABELS: Labels = {
 
 const THEME = cn(
   'data-[level="0"]:fill-muted-foreground/5',
-  'data-[level="1"]:fill-muted-foreground/20',
-  'data-[level="2"]:fill-muted-foreground/40',
-  'data-[level="3"]:fill-muted-foreground/60',
-  'data-[level="4"]:fill-muted-foreground/80'
+  'data-[level="1"]:fill-tone/25',
+  'data-[level="2"]:fill-tone/45',
+  'data-[level="3"]:fill-tone/70',
+  'data-[level="4"]:fill-tone'
 )
 
 type ContributionGraphContextType = {

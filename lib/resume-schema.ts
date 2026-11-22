@@ -92,7 +92,6 @@ export function generateResumeSchema() {
           "AI product engineer. 50+ shipped products across AI infra, e-commerce personalization, and SaaS. Available for freelance and consulting engagements.",
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Delhi NCR",
           addressCountry: "IN",
         },
         sameAs: USER.socialLinks.map((link) => link.href),
@@ -316,7 +315,6 @@ export function generateJSONResume() {
       email: USER.email,
       url: USER.website,
       location: {
-        city: "Delhi NCR",
         countryCode: "IN",
       },
       profiles,

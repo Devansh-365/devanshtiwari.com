@@ -4,9 +4,9 @@ const STATUS_CONFIG: Record<
   ProjectStatus,
   { label: string; dotClass: string }
 > = {
-  shipped: { label: "Shipped", dotClass: "bg-emerald-500" },
-  beta: { label: "Beta", dotClass: "bg-amber-500" },
-  "in-progress": { label: "In Progress", dotClass: "bg-sky-500" },
+  shipped: { label: "Shipped", dotClass: "bg-success" },
+  beta: { label: "Beta", dotClass: "bg-ochre" },
+  "in-progress": { label: "In Progress", dotClass: "bg-teal" },
   archived: { label: "Archived", dotClass: "bg-muted-foreground" },
   ended: { label: "Ended", dotClass: "bg-muted-foreground" },
 }

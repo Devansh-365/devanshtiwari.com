@@ -2,6 +2,7 @@ import type { WorkProject } from "../../types/project"
 
 export const competitorfinder: WorkProject = {
   slug: "competitorfinder",
+  tone: "ochre",
   title: "CompetitorFinder",
   status: "shipped",
   oneLiner:
@@ -15,6 +16,11 @@ export const competitorfinder: WorkProject = {
     "Puppeteer and Playwright run against all 3 platforms in parallel with anti-detection headers, pulling 10+ fields per listing automatically",
     "Bulk Excel import lets you queue an entire lead list at once; results export back to Excel or push directly to Google Sheets",
   ],
+  glance: {
+    problem: "Building a competitor list from JustDial, IndiaMART and Google Maps took an afternoon.",
+    built: "A tool that searches all three at once and pulls contacts and ratings for each listing.",
+    result: "An afternoon of copy and paste becomes one search.",
+  },
   problem:
     "Sales teams and founders waste hours manually searching JustDial, IndiaMART, and Google Maps to find competitors. Copy-pasting business names, phone numbers, and addresses into spreadsheets takes a full afternoon for one market segment. Three platforms, three different UIs, zero automation, and the data ages out before the sheet is finished.",
   whatIBuilt:
@@ -22,30 +28,33 @@ export const competitorfinder: WorkProject = {
   features: [
     {
       title: "AI Query Generation",
+      short: "Writes the right search for each directory.",
       description:
         "OpenAI generates platform-specific search queries for each directory. JustDial gets category + locality queries. IndiaMART gets product + B2B focus. Google Maps gets service + near me. This means match quality is higher than generic keyword searches because the query is tuned to how each platform indexes listings.",
     },
     {
       title: "Parallel Scraping Engine",
+      short: "Searches all three sites at once.",
       description:
         "Puppeteer and Playwright run against all three platforms concurrently. Each scraper manages its own session, handles pagination via scroll simulation, and rotates anti-detection headers. Results stream back via WebSocket so you see listings appear in real time as each scraper finishes.",
     },
     {
       title: "10-Field Extraction",
+      short: "Name, phone, email, GST number, ratings and more.",
       description:
         "For every listing found, the tool extracts: business name, phone number, email, address, GST number, product categories, ratings, review count, years in business, and website URL. All fields are validated against regex patterns. Phone numbers are normalized to +91 format. Addresses are parsed into structured components.",
     },
     {
       title: "Bulk Import & Export",
+      short: "Upload a list in Excel and get results back in Excel.",
       description:
         "Upload an Excel file with company names and categories. The system queues each row and processes them in parallel batches of 10. Results export back to Excel with the original columns plus all extracted fields. Or push directly to Google Sheets via the Sheets API for live collaboration.",
     },
   ],
   stats: [
-    { label: "Data Sources", value: "3" },
-    { label: "Fields Extracted", value: "10+" },
-    { label: "Scraping", value: "Parallel" },
-    { label: "Export", value: "Excel" },
+    { label: "Directories searched at once", value: "3" },
+    { label: "Fields per listing", value: "10+" },
+    { label: "Import and export", value: "Excel" },
   ],
   tech: [
     "Next.js",

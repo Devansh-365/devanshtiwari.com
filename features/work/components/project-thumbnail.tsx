@@ -37,7 +37,7 @@ function ThumbnailStage({
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-xl bg-neutral-100 dark:bg-[hsl(0_0%_6%)] ${ASPECT} ${className}`}
+      className={`relative overflow-hidden rounded-xl bg-muted dark:bg-card ${ASPECT} ${className}`}
     >
       {/* Dot grid */}
       <div
@@ -57,11 +57,8 @@ function ThumbnailStage({
         }}
       />
 
-      {/* Top-center glow */}
-      <div className="pointer-events-none absolute -top-16 left-1/2 h-32 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.02] blur-[60px] dark:bg-white/[0.04]" />
-
       {/* Bottom fade into stage bg */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-neutral-100 to-transparent dark:from-[hsl(0_0%_6%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-muted to-transparent dark:from-card" />
 
       {children}
     </div>

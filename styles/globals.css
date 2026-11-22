@@ -4,73 +4,125 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 10%;
+    /*
+     * Cream paper with espresso ink. Neutrals carry real warmth (OKLCH hue
+     * ~80, chroma 0.02 to 0.03) so the page reads as paper, not grey.
+     * The palette is an earthy complementary set: terracotta brand, with
+     * teal opposite it and ochre, olive sage and berry rose between. Tones sit
+     * at one OKLCH lightness with capped chroma so none outshouts the rest.
+     * HSL because Tailwind's opacity modifiers need it. All text >= 4.5:1.
+     */
+    --background: 39.6 67.3% 92.6%; /* #f9f0df oklch(0.958 0.024 84) */
+    --foreground: 22.5 37.3% 13.3%; /* #2f1f15 espresso, 14:1 */
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 38.3 50.4% 89.2%; /* #f1e7d6 */
+    --muted-foreground: 27.4 17.7% 35.2%; /* #6a584a, 6:1 */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover: 39.6 76.5% 95.4%;
+    --popover-foreground: 22.5 37.3% 13.3%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
+    --border: 35.9 34.4% 81.5%;
+    --input: 35.9 34.4% 81.5%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    --card: 39.6 76.5% 95.4%; /* #fcf6ea */
+    --card-foreground: 22.5 37.3% 13.3%;
 
-    --primary: 0 0% 10%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 22.5 37.3% 13.3%;
+    --primary-foreground: 39.6 67.3% 92.6%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 10%;
+    --secondary: 38.3 50.4% 89.2%;
+    --secondary-foreground: 22.5 37.3% 13.3%;
 
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 10%;
+    --accent: 37.1 48.4% 87.3%; /* hover surface, #eee2cf */
+    --accent-foreground: 22.5 37.3% 13.3%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 98%;
 
-    --ring: 0 0% 65%;
+    /* The one filled action per view: links, primary button, progress. */
+    --brand: 16.5 65.1% 41.3%; /* #ae4b25 terracotta, white on it 5.5:1 */
+    --brand-foreground: 0 0% 100%;
+
+    /* Palette tones, oklch(0.485 C h), C capped at 0.105. */
+    --ember: 15.8 51.7% 37.1%; /* #90482e h40 */
+    --ochre: 38.5 48.4% 31%; /* #755a29 h80 */
+    --sage: 96.8 43.5% 29.5%; /* #446c2a h135 */
+    --teal: 183 40.8% 30.3%; /* #2e6a6d h200 */
+    --rose: 334.6 35.1% 40.6%; /* #8c4362 h355 */
+
+    --success: var(--sage);
+    --tone: var(--brand);
+
+    --ring: 16.5 65.1% 41.3%;
     --radius: 0.5rem;
 
-    --line: 0 0% 90%;
+    --line: 35.9 34.4% 81.5%; /* #e0d3bf */
+
+    /* Motion. Strong curves, never ease-in on UI. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 91%;
+    /* Espresso surfaces with cream ink. Surfaces rise by getting lighter. */
+    --background: 27.4 25.7% 7.9%; /* #19140f oklch(0.195 0.013 62) */
+    --foreground: 40.9 56.3% 87.7%; /* #f1e6ce cream, 14.8:1 */
 
-    --muted: 0 0% 11%;
-    --muted-foreground: 0 0% 55%;
+    --muted: 27.3 19.4% 12.8%; /* #27201a */
+    --muted-foreground: 35.9 17.9% 65.6%; /* #b7aa98 sand, 8:1 */
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 91%;
+    --popover: 27.4 21.9% 10.3%;
+    --popover-foreground: 40.9 56.3% 87.7%;
 
-    --border: 0 0% 17%;
-    --input: 0 0% 17%;
+    --border: 27.3 16% 18.5%;
+    --input: 27.3 16% 18.5%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 91%;
+    --card: 27.4 21.9% 10.3%; /* #201a14 */
+    --card-foreground: 40.9 56.3% 87.7%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 40.9 56.3% 87.7%;
+    --primary-foreground: 27.4 25.7% 7.9%;
 
-    --secondary: 0 0% 11%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 27.3 19.4% 12.8%;
+    --secondary-foreground: 40.9 56.3% 87.7%;
 
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 27.3 18.4% 14.7%; /* hover surface, #2c251f */
+    --accent-foreground: 40.9 56.3% 87.7%;
 
-    --destructive: 0 63% 31%;
+    --destructive: 0 63% 40%;
     --destructive-foreground: 0 0% 98%;
 
-    --ring: 0 0% 17%;
+    --brand: 17 79.2% 66.4%; /* #ed8c65, 7.5:1 */
+    --brand-foreground: 27.4 25.7% 7.9%;
+
+    /* Palette tones, oklch(0.78 C h), C capped at 0.095. */
+    --ember: 15.5 61.3% 73.2%; /* #e5a691 h40 */
+    --ochre: 37.7 63.8% 67.8%; /* #e1ba79 h80 */
+    --sage: 99 34.9% 65.3%; /* #9dc588 h135 */
+    --teal: 183 45.2% 63.1%; /* #76c7cb h200 */
+    --rose: 337.4 56.9% 76.3%; /* #e5a0ba h355 */
+
+    --success: var(--sage);
+    --tone: var(--brand);
+
+    --ring: 17 79.2% 66.4%;
     --radius: 0.5rem;
 
-    --line: 0 0% 17%;
+    --line: 27.3 16% 18.5%; /* #372f28 */
   }
 }
+
+/*
+ * Tone scopes. Set one on a card or row, then style children with
+ * text-tone, bg-tone/10, border-tone/30. Plain classes, so they can be
+ * picked at runtime from data.
+ */
+.tone-brand { --tone: var(--brand); }
+.tone-ember { --tone: var(--ember); }
+.tone-ochre { --tone: var(--ochre); }
+.tone-sage { --tone: var(--sage); }
+.tone-teal { --tone: var(--teal); }
+.tone-rose { --tone: var(--rose); }
 
 @layer base {
   * {
@@ -89,6 +141,12 @@
 }
 
 @layer utilities {
+  /* A creamy, opaque wash of the current tone over the page background.
+     Opaque so grid hairlines (gap-px over bg-line) don't bleed through. */
+  .bg-tone-wash {
+    background-color: color-mix(in oklab, hsl(var(--tone)) 7%, hsl(var(--background)));
+  }
+
   .screen-line-top {
     @apply relative;
   }
@@ -135,7 +193,7 @@
 
 /* Selection color */
 ::selection {
-  @apply bg-foreground/10;
+  @apply bg-brand/25;
 }
 
 /* Scroll offset for anchor links (accounts for sticky header) */
@@ -197,7 +255,7 @@ figure[data-rehype-pretty-code-figure] [data-line] {
 
 figure[data-rehype-pretty-code-figure] [data-highlighted-line] {
   background-color: hsl(var(--muted) / 0.5);
-  border-left: 2px solid hsl(var(--foreground));
+  border-left: 2px solid hsl(var(--brand));
 }
 
 figure[data-rehype-pretty-code-figure] [data-highlighted-chars] {
@@ -250,10 +308,12 @@ figure[data-rehype-pretty-code-figure] code {
   .scroll-reveal {
     animation: scroll-reveal 1s both;
     animation-timeline: view();
-    /* cover-based range: an element already fully in the viewport at load
-       (e.g. tall monitor + short page) is past `cover 25%` and held at the
-       `to` keyframe, so it never gets stuck invisible. */
-    animation-range: cover 0% cover 25%;
+    /* Finish after the element has travelled a fixed 200px into the
+       viewport. A percentage of the cover range left sections near the end
+       of the page (the CTA) stuck half-faded, because the page ran out of
+       scroll before they reached it. Elements already in view at load are
+       past 200px and held at the `to` keyframe. */
+    animation-range: cover 0px cover 200px;
   }
 }
 
@@ -276,4 +336,87 @@ input:focus-visible:not([cmdk-input]),
 select:focus-visible,
 textarea:focus-visible {
   @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
+}
+
+/*
+ * Film grain. Fixed, pointer-events-none pseudo-element so it never repaints
+ * on scroll. Pure texture: it carries no information.
+ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark body::after {
+  opacity: 0.06;
+}
+
+/*
+ * Hero entrance. Runs once per page load, so it gets the delight budget.
+ * Words rise out of a clipping mask; the lines under the name fade up after.
+ * Stagger comes from --i on each element (70ms apart). transform/opacity only.
+ */
+.mask-word {
+  display: inline-block;
+  overflow: hidden;
+  /* room for italic overhang and descenders inside the clip */
+  padding: 0 0.08em 0.14em;
+  margin: 0 -0.08em -0.14em;
+  vertical-align: top;
+}
+
+.mask-word > span {
+  display: inline-block;
+  animation: mask-rise 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.rise-in {
+  animation: rise-in 700ms var(--ease-out) both;
+  animation-delay: calc(200ms + var(--i, 0) * 70ms);
+}
+
+@keyframes mask-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Decorative glyph rotation. Constant motion, so linear. */
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Fewer, gentler: keep the fade, drop the movement. */
+  .mask-word > span { animation: none; }
+  .rise-in { animation-name: fade-in; }
+  .spin-slow { animation: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Post AI menu: quick scale-and-fade from the trigger corner. */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.menu-in { animation: menu-in 160ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-in { animation: none; }
 }

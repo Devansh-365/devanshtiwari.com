@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     "Docker",
     "Freelance",
     "India",
-    "Delhi NCR",
   ],
   authors: [{ name: siteConfig.author, url: siteConfig.siteUrl }],
   creator: siteConfig.author,
@@ -73,7 +72,7 @@ export default function ResumePage() {
         </div>
 
         <header className="screen-line-bottom px-4">
-          <h1 className="text-3xl font-semibold tracking-tight">Resume</h1>
+          <h1 className="font-serif text-4xl font-normal tracking-[-0.01em]">Resume</h1>
         </header>
 
         <section className="p-4" aria-labelledby="resume-summary">

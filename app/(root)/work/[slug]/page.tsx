@@ -35,6 +35,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: `${siteConfig.siteUrl}/work/${slug}`,
+      // Lets agents find the clean Markdown copy of this case study.
+      types: { "text/markdown": `${siteConfig.siteUrl}/work/${slug}.md` },
     },
   }
 }

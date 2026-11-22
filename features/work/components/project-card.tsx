@@ -5,6 +5,8 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { useReducedMotion } from "framer-motion"
 import { Tag } from "@/components/ui/tag"
 import { useTilt } from "@/hooks/use-tilt"
+import { toneClass } from "@/lib/tones"
+import { cn } from "@/lib/utils"
 import { ProjectThumbnail } from "./project-thumbnail"
 import type { WorkProject } from "../types/project"
 import { getTechIconUrl } from "../data/tech-icons"
@@ -22,7 +24,10 @@ export function ProjectCard({ project }: { project: WorkProject }) {
     >
       <Link
         href={`/work/${project.slug}`}
-        className="group flex cursor-pointer flex-col screen-line-top screen-line-bottom transition-colors hover:bg-accent/50"
+        className={cn(
+          toneClass(project.tone ?? "teal"),
+          "group flex cursor-pointer flex-col screen-line-top screen-line-bottom transition-colors duration-200 hover:bg-tone-wash"
+        )}
       >
         {/* Thumbnail */}
         {project.thumbnail && (
@@ -42,7 +47,8 @@ export function ProjectCard({ project }: { project: WorkProject }) {
         {/* Content */}
         <div className="flex flex-1 flex-col p-3">
           <div className="flex items-center gap-1.5">
-            <h2 className="font-semibold leading-snug group-hover:text-primary">
+            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-tone" />
+            <h2 className="font-semibold leading-snug transition-colors group-hover:text-tone">
               {project.title}
             </h2>
             <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100" />
@@ -60,7 +66,7 @@ export function ProjectCard({ project }: { project: WorkProject }) {
             <div className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5">
               {project.stats.slice(0, 3).map((stat) => (
                 <span key={stat.label} className="font-mono text-[11px]">
-                  <span className="font-medium text-foreground">{stat.value}</span>{" "}
+                  <span className="font-medium text-tone">{stat.value}</span>{" "}
                   <span className="text-muted-foreground">{stat.label}</span>
                 </span>
               ))}

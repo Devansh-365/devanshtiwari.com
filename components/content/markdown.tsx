@@ -38,7 +38,7 @@ function simpleMarkdown(text: string): string {
     .replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
       (_, label, url) =>
-        `<a href="${sanitizeUrl(url)}" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-foreground">${label}</a>`
+        `<a href="${sanitizeUrl(url)}" target="_blank" rel="noopener" class="underline decoration-brand/50 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand">${label}</a>`
     )
     .replace(/^- (.*)/gm, "<li>$1</li>")
     .replace(/(<li>[\s\S]*<\/li>)/, '<ul class="list-disc pl-4 space-y-1">$1</ul>')

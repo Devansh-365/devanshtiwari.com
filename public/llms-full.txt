@@ -1,29 +1,37 @@
 # Devansh Tiwari — Full Context
 
-> AI Product Engineer. Available for freelance and consulting. I ship AI products end-to-end, from user research to production.
+> AI Product Engineer. I build AI products and the web data pipelines they run on, and keep both running. Founder of GetAScraper. Available for freelance and consulting.
 
 ## Identity
 
 Name: Devansh Tiwari
-Location: Delhi NCR, India
+Location: India
 Role: AI Product Engineer. Available for freelance and consulting.
 Email: devanshtiwari365@gmail.com
 Website: https://www.devanshtiwari.com
 
 ## What Makes Devansh Different
 
-- Can both build and think product — rare in the PM world
-- Has shipped 50+ real products, not just case studies
-- Has founded, failed, freelanced, and worked in startups — seen the full picture
-- Moved to PM not because it's trendy, but because it directly attacks his weakness
-- Started coding out of guilt (JEE didn't work out), built his way to 2L/month freelancing, then realized execution isn't enough — you need to know what to build and why
+- Brings the data and the AI: runs 480+ production web scrapers (GetAScraper on Apify) and ships AI products on top of data like that
+- Public, checkable track record: 60k+ scraper runs a month at 99%+ success, rated 4.8+ across 140+ reviews
+- Ships client products as a sole engineer: 8 products for the Saudi Arabia market, bilingual Arabic and English
+- Keeps AI cheap to run: cut Metis cost per session from $0.25 to $0.06 with multi-provider routing
 
 ## Detailed Experience
+
+### GetAScraper: Founder and Solo Engineer (May 2026 to present)
+Catalog of production web scrapers on Apify, built from one TypeScript monorepo.
+- 480+ public scrapers for jobs, e-commerce, leads, real estate and social data
+- 60k+ runs a month, 230k+ runs in total, 99%+ of runs succeed
+- Rated 4.8+ across 140+ reviews; issues answered in about 4 hours
+- 150+ scrapers support monitor mode (only new or changed records); some return RAG-ready chunks
+- Feeds that merge sources: 12 Indian job boards in one schema, 9 Chinese job boards in one run
+- URLs: https://getascraper.com, https://apify.com/getascraper, https://n8n.io/creators/devanshtiwari/
 
 ### Metis — Side Project (Feb 2026 to Apr 2026)
 AI-powered stock analysis for Indian swing traders. Stopped Apr 2026 to focus on other engagements.
 - Drove product-led acquisition: analyzed 10+ competitors, identified 5 zero-competition keyword gaps, shipped 7 free tools targeting 650K+ monthly searches
-- Optimized unit economics: hybrid model routing reduced per-session API cost by 52% ($0.25 to $0.12)
+- Optimized unit economics: multi-provider model routing reduced per-session API cost by 76% ($0.25 to $0.06)
 - Instrumented 18 AARRR metrics across 21 touchpoints
 - Shipped 0-to-1 from concept to 25-user beta in 20 days across 20 product decisions
 - URL: https://trymetis.app
@@ -51,7 +59,6 @@ AI credit card reward optimizer.
 
 ### Freelance — Full Stack Developer (2022-2024)
 - 50+ global clients
-- At peak: 2L/month, closed projects worth 5-6 lakh
 - Built MVPs, validation products, and full platforms
 
 ## Technical Stack
@@ -65,10 +72,11 @@ TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind CSS, OpenAI/LL
 
 ## Target Domains
 
-1. E-commerce & Retail Tech — built personalization systems, recommendation engines, Shopify SDKs
-2. Fintech & Financial Behavior Products — founded Zashit, built Metis (side project, ended Apr 2026)
-3. AI/ML Products — hands-on with LLM APIs, RAG systems, AI agents
-4. SaaS & Developer Tools — shipped 8 enterprise products across Saudi Arabia
+1. Web data and AI: custom data feeds from sites without APIs, and RAG, agents and chat built on them
+2. E-commerce & Retail Tech — built personalization systems, recommendation engines, Shopify SDKs
+3. Fintech & Financial Behavior Products — founded Zashit, built Metis (side project, ended Apr 2026)
+4. AI/ML Products — hands-on with LLM APIs, RAG systems, AI agents
+5. SaaS & Developer Tools — shipped 8 enterprise products across Saudi Arabia
 
 ## Content & Social
 

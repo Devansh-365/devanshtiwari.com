@@ -24,7 +24,7 @@ function PanelTitle({ className, ...props }: React.ComponentProps<"h2">) {
   return (
     <h2
       data-slot="panel-title"
-      className={cn("text-3xl font-semibold tracking-tight", className)}
+      className={cn("font-serif text-4xl font-normal leading-tight tracking-[-0.01em]", className)}
       {...props}
     />
   )
@@ -33,17 +33,7 @@ function PanelTitle({ className, ...props }: React.ComponentProps<"h2">) {
 function PanelTitleSup({ className, ...props }: React.ComponentProps<"sup">) {
   return (
     <sup
-      className={cn("-top-[0.75em] ml-1 text-sm font-medium tracking-normal text-muted-foreground", className)}
-      {...props}
-    />
-  )
-}
-
-function PanelNumber({ className, ...props }: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="panel-number"
-      className={cn("font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground", className)}
+      className={cn("-top-[1em] ml-1 font-mono text-xs font-normal tracking-normal text-muted-foreground", className)}
       {...props}
     />
   )
@@ -63,4 +53,4 @@ function PanelContent({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="panel-body" className={cn("p-4", className)} {...props} />
 }
 
-export { Panel, PanelContent, PanelDescription, PanelHeader, PanelNumber, PanelTitle, PanelTitleSup }
+export { Panel, PanelContent, PanelDescription, PanelHeader, PanelTitle, PanelTitleSup }

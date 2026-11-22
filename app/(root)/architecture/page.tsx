@@ -98,7 +98,7 @@ export default function ArchitecturePage() {
 
           <div className="pb-6">
             <IndexLabel>System Reference</IndexLabel>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+            <h1 className="mt-2 font-serif text-4xl font-normal tracking-[-0.01em]">
               Architecture
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -314,7 +314,6 @@ export default function ArchitecturePage() {
                 <code>{`RootLayout
 ├── ThemeProvider
 │   ├── ScrollProgress
-│   ├── Spotlight (cursor glow)
 │   ├── SiteHeader
 │   │   ├── BrandContextMenu
 │   │   ├── DesktopNav

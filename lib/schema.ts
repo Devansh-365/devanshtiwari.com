@@ -91,6 +91,7 @@ export function generateBreadcrumbs(
  */
 export function generateWorkProjectSchemas(project: WorkProject) {
   const slug = project.slug
+  const pageUrl = `${siteConfig.siteUrl}/work/${slug}`
   const isSoftware = !!(project.liveUrl || project.githubUrl)
 
   const breadcrumbs = generateBreadcrumbs([
@@ -99,53 +100,53 @@ export function generateWorkProjectSchemas(project: WorkProject) {
     { name: project.title },
   ])
 
-  const languages = project.tech
-    .filter((t) => PROGRAMMING_LANGUAGES.includes(t))
+  const languages = project.tech.filter((t) => PROGRAMMING_LANGUAGES.includes(t))
 
-  const projectSchema: Record<string, unknown> = {
-    "@context": "https://schema.org",
+  // The thing that was built. No price or rating: those would be invented.
+  const product: Record<string, unknown> = {
     "@type": isSoftware ? "SoftwareApplication" : "CreativeWork",
     name: project.title,
     description: project.oneLiner,
-    url: project.liveUrl || `${siteConfig.siteUrl}/work/${slug}`,
+    creator: authorRef(),
+  }
+  if (project.liveUrl) product.url = project.liveUrl
+  if (isSoftware) product.applicationCategory = "WebApplication"
+  if (project.githubUrl) product.codeRepository = project.githubUrl
+  if (languages.length > 0) product.programmingLanguage = languages.join(", ")
+
+  // The page itself: a case study written by Devansh about that product.
+  const caseStudy: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${pageUrl}#case-study`,
+    headline: `${project.title} case study`,
+    name: project.title,
+    description: project.oneLiner,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
     author: authorRef(),
+    dateCreated: project.period,
+    inLanguage: "en",
+    isPartOf: { "@type": "CollectionPage", url: `${siteConfig.siteUrl}/work` },
+    about: product,
+    // The same case study as plain Markdown, for agents.
+    encoding: {
+      "@type": "MediaObject",
+      contentUrl: `${pageUrl}.md`,
+      encodingFormat: "text/markdown",
+    },
   }
 
-  // Software-specific fields
-  if (isSoftware) {
-    projectSchema.applicationCategory = "WebApplication"
-    projectSchema.operatingSystem = "Web"
-    if (project.liveUrl) projectSchema.installUrl = project.liveUrl
-    projectSchema.offers = {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    }
+  if (project.thumbnail) caseStudy.image = resolveImageUrl(project.thumbnail)
+  if (project.tech.length > 0) caseStudy.keywords = project.tech.join(", ")
+
+  if (project.glance) {
+    caseStudy.abstract = `Problem: ${project.glance.problem} What was built: ${project.glance.built} Result: ${project.glance.result}`
+  } else if (project.stats && project.stats.length > 0) {
+    caseStudy.abstract = project.stats.map((s) => `${s.value} ${s.label}`).join(". ") + "."
   }
 
-  if (project.githubUrl) {
-    projectSchema.codeRepository = project.githubUrl
-  }
-
-  if (project.thumbnail) {
-    projectSchema.image = resolveImageUrl(project.thumbnail)
-  }
-
-  if (project.tech.length > 0) {
-    projectSchema.keywords = project.tech.join(", ")
-  }
-
-  if (languages.length > 0) {
-    projectSchema.programmingLanguage = languages.join(", ")
-  }
-
-  if (project.stats && project.stats.length > 0) {
-    projectSchema.abstract = project.stats
-      .map((s) => `${s.value} ${s.label}`)
-      .join(". ") + "."
-  }
-
-  return [breadcrumbs, projectSchema]
+  return [breadcrumbs, caseStudy]
 }
 
 // ── Work Collection ──

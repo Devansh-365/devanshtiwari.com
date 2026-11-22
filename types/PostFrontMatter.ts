@@ -5,6 +5,10 @@ export type PostFrontMatter = {
   lastmod?: string;
   draft?: boolean;
   summary?: string;
+  /** One-paragraph answer shown in a callout above the body, and in the .md copy */
+  tldr?: string;
+  /** End-of-post call to action; defaults to booking a call */
+  cta?: { text: string; label: string; href: string };
   images?: string[];
   authors?: string[];
   layout?: string;

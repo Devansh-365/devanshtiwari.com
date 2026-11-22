@@ -1,6 +1,7 @@
+export type SocialIconKey = "x" | "github" | "linkedin" | "medium" | "mail"
+
 export type SocialLink = {
-  icon: string
-  iconDark?: string
+  icon: SocialIconKey
   title: string
   subtitle?: string
   href: string

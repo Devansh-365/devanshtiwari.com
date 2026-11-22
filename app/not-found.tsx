@@ -19,7 +19,7 @@ export default function NotFound() {
           404
         </p>
 
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight">
+        <h1 className="mt-4 font-serif text-4xl font-normal tracking-[-0.01em]">
           Page not found
         </h1>
 

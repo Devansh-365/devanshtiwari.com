@@ -37,7 +37,7 @@ const TIMELINE = [
   {
     year: "2023",
     label: "Freelancing peak",
-    text: "Went all-in. Pitched clients. Undercharged. Overworked. Made mistakes. Slowly improved. Built up to 50+ clients globally. At peak, closing 5 to 6 lakh projects and earning close to 2 lakh/month.",
+    text: "Went all-in. Pitched clients. Undercharged. Overworked. Made mistakes. Slowly improved. Built up to 50+ clients globally. MVPs, validation products, full platforms.",
   },
   {
     year: "2024",
@@ -85,7 +85,7 @@ export default function AboutPage() {
     name: "About Devansh Tiwari",
     url: "https://www.devanshtiwari.com/about",
     description:
-      "AI Product Engineer based in Delhi NCR, India. Builds AI products end-to-end, from user research to cost-optimized production. Available for freelance and consulting.",
+      "AI Product Engineer based in India. Builds AI products and the web data pipelines they run on, from first prototype to production. Available for freelance and consulting.",
   }
 
   const breadcrumbs = generateBreadcrumbs([
@@ -109,7 +109,7 @@ export default function AboutPage() {
       <div className="mx-auto max-w-full md:max-w-3xl">
         {/* Header */}
         <div className="border-x border-line px-4 screen-line-bottom">
-          <h1 className="font-sans text-3xl font-semibold tracking-tight">
+          <h1 className="font-serif text-4xl font-normal tracking-[-0.01em]">
             About
           </h1>
         </div>
@@ -148,7 +148,7 @@ export default function AboutPage() {
           </header>
           <div className="space-y-4 p-4 font-mono text-sm leading-relaxed text-muted-foreground">
             <p>
-              At my freelancing peak I was making 2 lakh/month and closing 5 to 6 lakh projects. But I only ever saw version one. I never saw what happened after the MVP launched. Never saw scale. Never saw retention. I knew how to build. I didn't know how to think long term.
+              By the end of freelancing I had worked with 50+ clients. But I only ever saw version one. I never saw what happened after the MVP launched. Never saw scale. Never saw retention. I knew how to build. I didn't know how to think long term.
             </p>
             <p>
               At Helium, that changed. I built recommendation engines that delivered 20 to 30% merchant sales uplift. I reduced latency by 60%. I led a product initiative around conversational commerce. For the first time, my work was directly affecting real business outcomes. And whenever my suggestions got rejected, I felt it personally. That's when I understood I wasn't just an engineer anymore. I cared about product direction.
@@ -295,7 +295,7 @@ export default function AboutPage() {
                   className="group flex items-center justify-between rounded-lg border border-line p-3 transition-colors hover:bg-accent/50"
                 >
                   <div>
-                    <p className="font-sans text-sm font-medium group-hover:text-primary">
+                    <p className="font-sans text-sm font-medium group-hover:text-brand">
                       {link.label}
                     </p>
                     <p className="font-mono text-xs text-muted-foreground">

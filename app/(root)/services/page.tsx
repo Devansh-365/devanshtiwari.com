@@ -288,14 +288,6 @@ export default function ServicesPage() {
               backgroundSize: "20px 20px",
             }}
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-500/[0.04] blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-foreground/[0.03] blur-3xl"
-          />
 
           {/* DT mark watermark */}
           <div
@@ -311,8 +303,8 @@ export default function ServicesPage() {
             {/* Status badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-line bg-background/60 px-3 py-1.5 backdrop-blur-sm">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                 Taking 2 audits in May
@@ -320,13 +312,13 @@ export default function ServicesPage() {
             </div>
 
             {/* Headline */}
-            <h1 className="mt-6 font-sans text-[2.25rem] font-semibold leading-[1.05] tracking-tight sm:text-[3.75rem]">
+            <h1 className="mt-6 font-serif text-[2.75rem] font-normal leading-[1.02] tracking-[-0.015em] sm:text-[4.25rem]">
               I find{" "}
               <span className="relative whitespace-nowrap">
                 <span className="relative z-10">3 AI automations</span>
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 h-3 bg-gradient-to-r from-emerald-500/40 via-emerald-500/20 to-transparent sm:bottom-2 sm:h-4"
+                  className="absolute inset-x-0 bottom-0.5 h-[3px] rounded-full bg-brand sm:bottom-1 sm:h-1"
                 />
               </span>
               <br className="hidden sm:block" /> in your SaaS{" "}
@@ -353,15 +345,15 @@ export default function ServicesPage() {
             {/* Trust line */}
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground">
               <div className="flex items-center gap-1.5">
-                <CheckIcon className="h-3.5 w-3.5 text-emerald-500" />
+                <CheckIcon className="h-3.5 w-3.5 text-success" />
                 <span>Refund guarantee</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckIcon className="h-3.5 w-3.5 text-emerald-500" />
+                <CheckIcon className="h-3.5 w-3.5 text-success" />
                 <span>7-day delivery</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckIcon className="h-3.5 w-3.5 text-emerald-500" />
+                <CheckIcon className="h-3.5 w-3.5 text-success" />
                 <span>Daily updates</span>
               </div>
             </div>
@@ -422,7 +414,7 @@ export default function ServicesPage() {
                       <div className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
                         Payback
                       </div>
-                      <div className="mt-0.5 font-sans text-base font-semibold text-emerald-600 dark:text-emerald-400">
+                      <div className="mt-0.5 font-sans text-base font-semibold text-success">
                         2 weeks
                       </div>
                     </div>
@@ -470,10 +462,6 @@ export default function ServicesPage() {
         {/* LIVE METIS */}
         <ScrollReveal delay={0.05}>
           <Panel className="relative overflow-hidden">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 top-0 h-full w-32 bg-gradient-to-l from-emerald-500/[0.04] to-transparent"
-            />
             <a
               href="https://trymetis.app"
               target="_blank"
@@ -481,7 +469,7 @@ export default function ServicesPage() {
               className="relative group block p-5 sm:p-6"
             >
               <div className="flex items-start gap-4">
-                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-gradient-to-br from-muted/40 to-muted/10">
+                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-muted/40">
                   <SparklesIcon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -537,7 +525,7 @@ export default function ServicesPage() {
                     <div className="font-sans text-3xl font-semibold leading-none tracking-tight">
                       {cs.metric}
                     </div>
-                    <TrendingUpIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <TrendingUpIcon className="h-3.5 w-3.5 text-success" />
                   </div>
                   <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
                     {cs.metricLabel}
@@ -576,7 +564,7 @@ export default function ServicesPage() {
                     )}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-gradient-to-br from-muted/30 to-transparent transition-colors group-hover:border-foreground/30">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-muted/30 transition-colors group-hover:border-foreground/30">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -584,7 +572,7 @@ export default function ServicesPage() {
                           <h3 className="font-sans text-sm font-semibold">
                             {ex.name}
                           </h3>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-success">
                             <ClockIcon className="h-2.5 w-2.5" />
                             {ex.saves}
                           </span>
@@ -620,7 +608,7 @@ export default function ServicesPage() {
               </PanelHeader>
 
               {/* Featured big quote */}
-              <div className="relative border-b border-line bg-gradient-to-br from-muted/20 via-muted/10 to-transparent p-6 sm:p-8">
+              <div className="relative border-b border-line bg-muted/20 p-6 sm:p-8">
                 {/* Big decorative quote mark */}
                 <div
                   aria-hidden="true"
@@ -753,14 +741,14 @@ export default function ServicesPage() {
                   className={cn(
                     "relative flex flex-col p-5",
                     tier.highlight &&
-                      "bg-gradient-to-b from-muted/30 via-muted/10 to-transparent"
+                      "bg-brand/[0.04]"
                   )}
                 >
                   {tier.highlight && (
                     <>
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-foreground to-transparent"
+                        className="absolute inset-x-0 top-0 h-0.5 bg-brand"
                       />
                       <div
                         aria-hidden="true"
@@ -804,7 +792,7 @@ export default function ServicesPage() {
                           className={cn(
                             "mt-0.5 h-3 w-3 shrink-0",
                             tier.highlight
-                              ? "text-emerald-500"
+                              ? "text-success"
                               : "text-foreground"
                           )}
                         />
@@ -833,7 +821,7 @@ export default function ServicesPage() {
 
             {/* Guarantee inline strip */}
             <div className="flex items-center gap-3 border-t border-line bg-muted/10 px-5 py-3">
-              <ShieldCheckIcon className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <ShieldCheckIcon className="h-4 w-4 shrink-0 text-success" />
               <p className="font-mono text-xs leading-relaxed text-muted-foreground">
                 <span className="font-medium text-foreground">Refund guarantee:</span>{" "}
                 If the audit doesn't surface a $500/mo automation, you don't pay.
@@ -935,10 +923,6 @@ export default function ServicesPage() {
                   "radial-gradient(hsl(var(--foreground)) 1px, transparent 1px)",
                 backgroundSize: "20px 20px",
               }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/[0.05] blur-3xl"
             />
             <div className="relative space-y-5 px-4 py-12 text-center sm:px-6 sm:py-16">
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-line bg-background shadow-sm">

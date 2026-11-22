@@ -2,6 +2,7 @@ import type { WorkProject } from "../../types/project"
 
 export const sheetforge: WorkProject = {
   slug: "sheetforge",
+  tone: "sage",
   title: "sheetforge",
   status: "in-progress",
   oneLiner:
@@ -16,6 +17,11 @@ export const sheetforge: WorkProject = {
     "Typed TypeScript SDK generated live from the sheet's header row. Literal unions inferred from sample cells. Compiler catches drift when you rename a column.",
     "Upstash REST adapter written alongside the ioredis one so the same code runs on Cloudflare Workers later. Core packages ship MIT, npm-publishable.",
   ],
+  glance: {
+    problem: "Parallel writes to Google Sheets can silently overwrite each other's rows.",
+    built: "A write queue in front of Sheets, with safe retries and typed SDKs from your headers.",
+    result: "Teams can use a Google Sheet as a backend without losing or duplicating rows.",
+  },
   problem:
     "Google Sheets is the default backend for indie MVPs. Fast to iterate, free to host, shareable by link. Except the Sheets API has a documented concurrency bug: two parallel values.append calls can resolve to the same target row and one silently overwrites the other. Four POSTs, three rows. Every 'Sheets as a backend' wrapper on the market (SheetDB, Sheety, NoCodeAPI) forwards your request straight to the broken primitive and inherits the bug. Fine for a demo. Not fine when your signup form catches an HN spike.",
   whatIBuilt:
@@ -23,30 +29,34 @@ export const sheetforge: WorkProject = {
   features: [
     {
       title: "Per-Sheet Write Queue",
+      short: "One queue per sheet, so writes never collide.",
       description:
         "Every Google Sheet gets its own Redis stream and Postgres advisory lock. Writes are ordered by stream position and processed serially per sheet. 50 parallel POSTs to the same sheet land as 50 ordered rows with zero drops. The lock is advisory, not a table lock, so other sheets process concurrently.",
     },
     {
       title: "Idempotency by Design",
+      short: "Retries never create duplicate rows.",
       description:
         "Each write carries an idempotency key. A partial unique index on (sheet_id, idempotency_key) prevents duplicates. Network flakes, retries, and redeliveries all resolve to a single row. The ledger table tracks every attempt so you can audit what happened.",
     },
     {
       title: "Typed SDK Generation",
+      short: "A typed SDK generated from your sheet's headers.",
       description:
         "Reads the sheet's header row and generates a TypeScript SDK with literal unions inferred from sample cells. Rename a column and the SDK type changes at compile time. Zod schemas are generated alongside types for runtime validation. The SDK handles auth, batching, and error handling.",
     },
     {
       title: "Crash-Safe Processing",
+      short: "A crash mid-write loses nothing.",
       description:
         "The processor runs inside a Postgres transaction. If the handler crashes mid-write, the transaction rolls back and Redis redelivers the message. The idempotency key catches the replay and deduplicates. No messages are lost, no rows are partially written, no manual recovery needed.",
     },
   ],
   stats: [
-    { label: "Parallel Writes", value: "50 ordered" },
-    { label: "Row Drops", value: "0" },
-    { label: "OSS Packages", value: "MIT" },
-    { label: "Self-host", value: "60s" },
+    { label: "Parallel writes, in order", value: "50" },
+    { label: "Rows lost", value: "0" },
+    { label: "To self-host", value: "60s" },
+    { label: "Open source license", value: "MIT" },
   ],
   tech: [
     "TypeScript",

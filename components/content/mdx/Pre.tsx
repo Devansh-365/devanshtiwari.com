@@ -135,7 +135,7 @@ const Pre = ({ children, className, ...props }: Props) => {
         <pre
           {...props}
           ref={codeRef}
-          className={`mdx-code-block not-prose overflow-x-auto rounded-lg border border-line bg-muted px-4 py-4 font-mono text-sm leading-relaxed text-foreground dark:bg-zinc-950 dark:text-zinc-100 ${isLongCode ? "pb-16" : ""} ${className ?? ""}`}
+          className={`mdx-code-block not-prose overflow-x-auto rounded-lg border border-line bg-muted px-4 py-4 font-mono text-sm leading-relaxed text-foreground dark:bg-card ${isLongCode ? "pb-16" : ""} ${className ?? ""}`}
         >
           {children}
         </pre>
@@ -147,7 +147,7 @@ const Pre = ({ children, className, ...props }: Props) => {
           initial={false}
           animate={{ opacity: expanded ? 0 : 1 }}
           transition={expandTransition}
-          className="pointer-events-none absolute inset-x-px bottom-px z-10 h-20 rounded-b-lg bg-gradient-to-t from-muted via-muted/90 to-transparent dark:from-zinc-950 dark:via-zinc-950/90"
+          className="pointer-events-none absolute inset-x-px bottom-px z-10 h-20 rounded-b-lg bg-gradient-to-t from-muted via-muted/90 to-transparent dark:from-card dark:via-card/90"
         />
       )}
 

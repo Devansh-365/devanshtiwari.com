@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Devansh Tiwari",
   title: "Devansh Tiwari — AI Product Engineer",
   description:
-    "AI product engineer. Writing about cost-optimized LLM infrastructure, multi-provider routing, and shipping AI products end to end. Available for freelance and consulting.",
+    "AI product engineer. I build AI products and the web data pipelines they run on, and keep both running. Available for freelance and consulting.",
   language: "en-US",
   locale: "en_US",
 

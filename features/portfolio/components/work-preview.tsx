@@ -1,88 +1,145 @@
 import Link from "next/link"
-import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
+import { ArrowRightIcon } from "lucide-react"
 import { WORK_PROJECTS } from "@/features/work/data/projects"
-import { Panel, PanelHeader, PanelNumber, PanelTitle, PanelTitleSup } from "./panel"
+import { ProjectThumbnail } from "@/features/work/components/project-thumbnail"
+import type { ProjectShowcase, WorkProject } from "@/features/work/types/project"
+import { cn } from "@/lib/utils"
+import { toneClass, type Tone } from "@/lib/tones"
+import { Panel, PanelHeader, PanelTitle } from "./panel"
+
+// Color carries one meaning in this section: who the work was for.
+const KIND: Record<ProjectShowcase["kind"], { label: string; tone: Tone }> = {
+  client: { label: "Client", tone: "teal" },
+  "side-project": { label: "Own product", tone: "ochre" },
+}
+
+type Showcased = WorkProject & { showcase: ProjectShowcase }
 
 export function WorkPreview() {
-  const featured = WORK_PROJECTS.filter((p) => p.featured).slice(0, 3)
+  // Lead plus two: the grid below the lead is two columns wide.
+  const showcased = WORK_PROJECTS.filter(
+    (p): p is Showcased => Boolean(p.featured && p.showcase)
+  ).slice(0, 3)
+  const [lead, ...rest] = showcased
+  const more = WORK_PROJECTS.filter((p) => !showcased.includes(p as Showcased))
+
+  if (!lead) return null
 
   return (
     <Panel id="work">
       <PanelHeader>
-        <div className="flex items-baseline gap-3">
-          <PanelNumber>02</PanelNumber>
-          <PanelTitle>
-            Work
-            <PanelTitleSup>({WORK_PROJECTS.length})</PanelTitleSup>
-          </PanelTitle>
-        </div>
+        <PanelTitle>Selected work</PanelTitle>
       </PanelHeader>
 
-      <div>
-        {featured.map((project) => (
-          <Link
-            key={project.slug}
-            href={`/work/${project.slug}`}
-            className="group block cursor-pointer screen-line-bottom transition-colors hover:bg-accent/50"
-          >
-            <div className="flex">
-              {/* Left accent bar */}
-              <div className="w-1 shrink-0 bg-muted-foreground/10 transition-colors group-hover:bg-primary" />
+      <ShowcaseItem project={lead} lead />
 
-              <div className="flex-1 p-4">
-                {/* Title + period */}
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-semibold leading-snug group-hover:text-primary">
-                      {project.title}
-                    </h3>
-                    <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100" />
-                  </div>
-                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground max-sm:hidden">
-                    {project.period}
-                  </span>
-                </div>
+      {rest.length > 0 && (
+        <div className="screen-line-top grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          {rest.map((project) => (
+            <ShowcaseItem key={project.slug} project={project} />
+          ))}
+        </div>
+      )}
 
-                {/* Role */}
-                <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-                  {project.role} · {project.company}
-                </p>
-
-                {/* One-liner — the curiosity hook */}
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {project.oneLiner}
-                </p>
-
-                {/* Stats — the proof that backs the hook */}
-                {project.stats && (
-                  <div className="mt-3 flex gap-4 sm:gap-6">
-                    {project.stats.slice(0, 3).map((stat) => (
-                      <div key={stat.label}>
-                        <p className="font-mono text-lg font-semibold tracking-tight sm:text-xl">
-                          {stat.value}
-                        </p>
-                        <p className="font-mono text-[11px] text-muted-foreground sm:text-[10px]">
-                          {stat.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      <div className="screen-line-top flex justify-center py-2">
+      {more.length > 0 && (
         <Link
           href="/work"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="group screen-line-top flex cursor-pointer items-center justify-between gap-4 px-4 py-3 transition-colors duration-200 ease-out hover:bg-accent/40"
         >
-          All Work
-          <ArrowRightIcon className="h-4 w-4" />
+          <p className="text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{more.length} more projects</span>
+            <span className="max-sm:hidden">
+              , including {more.slice(0, 3).map((p) => p.title).join(", ")}
+            </span>
+          </p>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand">
+            All work
+            <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5" />
+          </span>
         </Link>
-      </div>
+      )}
     </Panel>
+  )
+}
+
+function ShowcaseItem({ project, lead = false }: { project: Showcased; lead?: boolean }) {
+  const { showcase } = project
+  const kind = KIND[showcase.kind]
+  const year = project.period.match(/\d{4}/g)?.at(-1)
+
+  return (
+    <Link
+      href={`/work/${project.slug}`}
+      className={cn(
+        "group flex cursor-pointer flex-col gap-4 transition-colors duration-200 ease-out hover:bg-accent/40",
+        lead ? "p-4 sm:p-5" : "p-4"
+      )}
+    >
+      {project.thumbnail && (
+        <div className="transition-transform duration-500 ease-out-strong group-hover:scale-[1.01]">
+          <ProjectThumbnail
+            src={project.thumbnail}
+            alt={project.title}
+            url={project.liveUrl?.replace(/https?:\/\//, "")}
+            type={project.thumbnailType || "browser"}
+            variant={lead ? "detail" : "card"}
+          />
+        </div>
+      )}
+
+      <div>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className={cn(toneClass(kind.tone), "inline-flex items-center gap-1.5 text-tone")}>
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-tone" />
+            {kind.label}
+          </span>
+          <span aria-hidden className="text-line">/</span>
+          <span>{showcase.context}</span>
+          {year && (
+            <>
+              <span aria-hidden className="text-line">/</span>
+              <span>{year}</span>
+            </>
+          )}
+        </p>
+
+        <h3
+          className={cn(
+            "mt-2 font-semibold leading-tight tracking-tight transition-colors duration-200 group-hover:text-brand",
+            lead ? "text-2xl" : "text-xl"
+          )}
+        >
+          {project.title}
+        </h3>
+
+        <p
+          className={cn(
+            "mt-1.5 leading-relaxed text-muted-foreground text-pretty",
+            lead ? "max-w-[58ch] text-base" : "text-[15px]"
+          )}
+        >
+          {showcase.summary}
+        </p>
+      </div>
+
+      <ul
+        className={cn(
+          "mt-auto grid grid-cols-2 gap-4 border-t border-dashed border-line pt-3",
+          lead && showcase.outcomes.length > 2 && "sm:grid-cols-4"
+        )}
+      >
+        {showcase.outcomes.map((outcome) => (
+          <li key={outcome.label}>
+            <p className="font-serif text-3xl leading-none tabular-nums">{outcome.value}</p>
+            <p className="mt-1 font-mono text-[11px] text-muted-foreground">{outcome.label}</p>
+          </li>
+        ))}
+      </ul>
+
+      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-200 group-hover:text-brand">
+        Read the case study
+        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5" />
+      </span>
+    </Link>
   )
 }

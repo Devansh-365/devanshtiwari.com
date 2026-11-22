@@ -3,20 +3,20 @@ import { ExperiencePositionItem } from "./experience-position-item"
 
 export function ExperienceItem({ experience }: { experience: Experience }) {
   return (
-    <div id={`experience-${experience.id}`} className="screen-line-bottom scroll-mt-14 space-y-4 py-4">
+    <div id={`experience-${experience.id}`} className="screen-line-bottom scroll-mt-14 space-y-3 py-4">
       <div className="flex items-center gap-3">
         <div className="flex h-6 w-6 shrink-0 items-center justify-center select-none">
-          <span className="flex h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+          <span className="flex h-2 w-2 rounded-full bg-muted-foreground/50 ring-4 ring-muted-foreground/10" />
         </div>
-        <h3 className="text-lg font-semibold leading-snug">
+        <h3 className="font-serif text-xl font-normal leading-snug">
           {experience.companyWebsite ? (
-            <a className="cursor-pointer underline-offset-4 hover:underline" href={experience.companyWebsite} target="_blank" rel="noopener">{experience.companyName}</a>
+            <a className="cursor-pointer decoration-brand/60 underline-offset-4 transition-colors hover:text-brand hover:underline" href={experience.companyWebsite} target="_blank" rel="noopener">{experience.companyName}</a>
           ) : experience.companyName}
         </h3>
         {experience.isCurrentEmployer && (
           <span className="relative flex items-center justify-center">
-            <span className="absolute inline-flex h-3 w-3 animate-ping rounded-full bg-green-500 opacity-50" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+            <span className="absolute inline-flex h-3 w-3 animate-ping rounded-full bg-success opacity-50" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
             <span className="sr-only">Current Employer</span>
           </span>
         )}

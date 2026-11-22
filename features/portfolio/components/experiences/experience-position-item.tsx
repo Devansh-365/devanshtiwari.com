@@ -80,7 +80,7 @@ export function ExperiencePositionItem({
           <div
             className={cn(
               "flex h-6 w-6 shrink-0 items-center justify-center rounded-lg",
-              "bg-muted text-muted-foreground",
+              "bg-muted text-muted-foreground transition-colors group-hover:text-brand",
               "border border-muted-foreground/15 ring-1 ring-line ring-offset-1 ring-offset-background"
             )}
           >
@@ -129,21 +129,20 @@ export function ExperiencePositionItem({
 
       <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
         {position.description && (
-          <ProseMono className="pt-2 pl-9">
+          <ProseMono className="max-w-[68ch] pt-2 pl-9 font-sans text-[15px] leading-7">
             <Markdown>{position.description}</Markdown>
           </ProseMono>
         )}
+        {Array.isArray(position.skills) && position.skills.length > 0 && (
+          <ul className="flex flex-wrap gap-2 pt-3 pb-1 pl-9 sm:gap-1.5">
+            {position.skills.map((skill, index) => (
+              <li key={index} className="flex">
+                <Tag>{skill}</Tag>
+              </li>
+            ))}
+          </ul>
+        )}
       </CollapsibleContent>
-
-      {Array.isArray(position.skills) && position.skills.length > 0 && (
-        <ul className="flex flex-wrap gap-2 pt-3 pl-9 sm:gap-1.5">
-          {position.skills.map((skill, index) => (
-            <li key={index} className="flex">
-              <Tag>{skill}</Tag>
-            </li>
-          ))}
-        </ul>
-      )}
     </Collapsible>
   )
 }

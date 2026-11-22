@@ -10,7 +10,6 @@ import {
   FolderOpenIcon,
   GithubIcon,
   HomeIcon,
-  LayersIcon,
   LinkedinIcon,
   MailIcon,
   MoonStarIcon,
@@ -51,9 +50,8 @@ const MENU_LINKS: CommandLinkItem[] = [
 ]
 
 const PORTFOLIO_LINKS: CommandLinkItem[] = [
-  { title: "About", href: "/#about", icon: UserIcon },
+  { title: "About", href: "/about", icon: UserIcon },
   { title: "Work", href: "/#work", icon: FileCodeIcon },
-  { title: "Tech Stack", href: "/#stack", icon: LayersIcon },
   { title: "Blog", href: "/#blog", icon: FileTextIcon },
   { title: "Experience", href: "/#experience", icon: BriefcaseBusinessIcon },
   { title: "All Work", href: "/work", icon: FolderOpenIcon },

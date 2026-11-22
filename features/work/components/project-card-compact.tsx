@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Tag } from "@/components/ui/tag"
+import { toneClass } from "@/lib/tones"
+import { cn } from "@/lib/utils"
 import type { WorkProject } from "../types/project"
 import { getTechIconUrl } from "../data/tech-icons"
 
@@ -8,11 +10,15 @@ export function ProjectCardCompact({ project }: { project: WorkProject }) {
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group flex cursor-pointer items-start gap-4 p-4 transition-colors hover:bg-accent/50"
+      className={cn(
+        toneClass(project.tone ?? "teal"),
+        "group flex cursor-pointer items-start gap-4 p-4 transition-colors duration-200 hover:bg-tone-wash"
+      )}
     >
       <div className="flex-1">
         <div className="flex items-center gap-1.5">
-          <h3 className="font-medium leading-snug group-hover:text-primary">
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-tone" />
+          <h3 className="font-medium leading-snug transition-colors group-hover:text-tone">
             {project.title}
           </h3>
           <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100" />

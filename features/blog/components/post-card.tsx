@@ -29,7 +29,7 @@ export function PostCard({ post, variant = "full" }: PostCardProps) {
             Scheduled
           </span>
         )}
-        <h3 className="text-[15px] font-medium leading-snug text-balance group-hover:text-primary sm:text-base">
+        <h3 className="text-[15px] font-medium leading-snug text-balance group-hover:text-brand sm:text-base">
           {post.title}
         </h3>
         {isMedium && (

@@ -18,7 +18,9 @@ export function TestimonialItem({
   authorTagline,
   url,
   quote,
-}: Testimonial & { className?: string }) {
+  size = "md",
+}: Testimonial & { className?: string; size?: "md" | "lg" }) {
+  const isLarge = size === "lg"
   const Wrapper = url && url !== "#" ? "a" : "div"
   const linkProps =
     url && url !== "#"
@@ -29,15 +31,24 @@ export function TestimonialItem({
     <Wrapper
       {...linkProps}
       className={cn(
-        "flex h-full flex-col rounded-xl border border-line p-5 transition-colors ease-out hover:bg-accent/50 sm:p-4",
+        "flex h-full flex-col rounded-xl border border-line bg-card transition-colors duration-200 ease-out hover:border-brand/30",
+        isLarge ? "p-5 sm:p-6" : "p-5",
         className
       )}
     >
-      <p className="text-[13px] leading-relaxed text-foreground sm:text-sm">
-        &ldquo;{quote}&rdquo;
+      <span aria-hidden className="block h-7 font-serif text-6xl leading-[0.9] text-brand">
+        &ldquo;
+      </span>
+      <p
+        className={cn(
+          "font-serif leading-snug text-foreground text-pretty",
+          isLarge ? "text-xl sm:text-[1.7rem]" : "text-[17px] sm:text-lg"
+        )}
+      >
+        {quote}
       </p>
 
-      <div className="mt-auto flex items-center gap-2 pt-3">
+      <div className={cn("mt-auto flex items-center gap-2", isLarge ? "pt-5" : "pt-4")}>
         {authorAvatar ? (
           <Image
             src={authorAvatar}

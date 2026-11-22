@@ -3,7 +3,7 @@ import "@/styles/globals.css"
 import { Metadata } from "next"
 
 import { siteConfig } from "@/lib/config"
-import { fontMono, fontSans } from "@/lib/fonts"
+import { fontMono, fontSans, fontSerif } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import { generateTestimonialReviews } from "@/lib/schema"
 import { TESTIMONIALS_1, TESTIMONIALS_2 } from "@/features/portfolio/data/testimonials"
@@ -11,8 +11,6 @@ import { Toaster } from "@/components/ui/sonner"
 import { PageWrapper } from "@/components/layout/page-wrapper"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
-import { RightNavbar } from "@/components/navigation/right-nav"
-import { Spotlight } from "@/components/effects/spotlight"
 import { TailwindIndicator } from "@/components/theme/tailwind-indicator"
 import { ThemeProvider } from "@/components/theme/theme-provider"
 import { ScrollProgress } from "@/components/layout/scroll-progress"
@@ -158,12 +156,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
                 image: "https://www.devanshtiwari.com/profile.png",
                 jobTitle: "AI Product Engineer",
                 description:
-                  "AI product engineer focused on cost-optimized LLM infrastructure, multi-provider routing, and shipping AI products end to end. NextLeap PM Fellowship graduate. Available for freelance and consulting.",
+                  "AI product engineer who builds AI products and the web data pipelines they run on. Founder of GetAScraper, 480+ production web scrapers on Apify. Available for freelance and consulting.",
                 email: "mailto:devanshtiwari365@gmail.com",
                 telephone: "+919560879697",
                 address: {
                   "@type": "PostalAddress",
-                  addressLocality: "Delhi NCR",
                   addressCountry: "IN",
                 },
                 alumniOf: {
@@ -202,7 +199,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                     "@type": "Occupation",
                     name: "AI Product Engineer",
                     description:
-                      "Building AI infrastructure and end-to-end products, with a focus on cost-optimized LLM routing and multi-provider orchestration.",
+                      "Building AI products and the web data pipelines behind them, with a focus on reliable scraping, RAG and LLM cost control.",
                   },
                 ],
               }),
@@ -213,13 +210,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
           className={cn(
             "min-h-screen bg-background font-sans antialiased",
             fontSans.variable,
-            fontMono.variable
+            fontMono.variable,
+            fontSerif.variable
           )}
         >
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
             <ScrollProgress />
-            <Spotlight />
-            <RightNavbar />
             <div className="relative flex min-h-screen flex-col">
               <SiteHeader />
               <PageWrapper>

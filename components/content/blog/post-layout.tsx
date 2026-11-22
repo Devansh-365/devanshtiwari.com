@@ -6,7 +6,10 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { PostFrontMatter } from "@/types/PostFrontMatter"
 import { Toc } from "@/types/Toc"
-import { ContactBar } from "@/components/contact/contact-bar"
+import { siteConfig } from "@/lib/config"
+import { CTA } from "@/features/portfolio/components/cta"
+import { PageActions } from "@/components/content/blog/page-actions"
+import { PostShare } from "@/components/content/blog/post-share"
 import { proseInlineCodeSelector } from "@/components/content/inline-code"
 import TOCInline from "@/components/content/mdx/TOCInline"
 
@@ -17,6 +20,8 @@ interface Props {
   toc?: Toc
   children: ReactNode
   views?: number
+  /** The post as Markdown, for "Copy page"; omitted when unavailable */
+  markdown?: string
 }
 
 export default function PostLayout({
@@ -26,8 +31,11 @@ export default function PostLayout({
   toc,
   children,
   views,
+  markdown,
 }: Props) {
-  const { title, summary, date, readingTime } = frontMatter
+  const { title, summary, date, readingTime, slug, tldr } = frontMatter
+  const postUrl = `${siteConfig.siteUrl}/blog/${slug}`
+  const cta = frontMatter.cta
 
   function formatViews(n: number): string {
     if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
@@ -70,28 +78,25 @@ export default function PostLayout({
         </div>
       </div>
 
-      {/* Separator stripe */}
-      <div className="screen-line-top screen-line-bottom relative h-8 overflow-hidden">
-        <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,hsl(var(--line))_0,hsl(var(--line))_1px,transparent_0,transparent_50%)] [background-size:10px_10px]" />
-      </div>
+      <Hatch />
 
       {/* Prose content area */}
       <div
         className={[
-          "prose prose-sm max-w-2xl mx-auto px-4 font-mono dark:prose-invert",
-          // Base text — mono, muted (matches ProseMono used across portfolio)
-          "text-sm text-muted-foreground",
-          // Headings — sans, foreground, tight tracking
-          "prose-headings:font-sans prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground",
-          "prose-h1:text-3xl prose-h2:text-xl prose-h3:text-lg",
-          // Paragraphs — mono, muted, relaxed
-          "prose-p:font-mono prose-p:text-sm prose-p:leading-relaxed prose-p:text-muted-foreground",
-          // Lists — mono, muted
-          "prose-li:font-mono prose-li:text-sm prose-li:text-muted-foreground prose-li:marker:text-muted-foreground/50",
-          // Blockquote — mono, border accent
-          "prose-blockquote:font-mono prose-blockquote:border-l-2 prose-blockquote:border-primary/30 prose-blockquote:pl-4 prose-blockquote:not-italic prose-blockquote:text-foreground/80",
-          // Links — foreground, underline
-          "prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-a:decoration-muted-foreground/30 hover:prose-a:decoration-foreground",
+          "prose prose-sm max-w-2xl mx-auto px-4 font-sans dark:prose-invert",
+          // Base text: sans, muted, 16px for long-form reading
+          "text-base text-muted-foreground",
+          // Headings: serif display (weight 400 is the only cut), foreground
+          "prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-[-0.01em] prose-headings:text-foreground",
+          "prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl",
+          // Paragraphs: sans, muted, relaxed
+          "prose-p:font-sans prose-p:text-base prose-p:leading-7 prose-p:text-muted-foreground prose-p:text-pretty",
+          // Lists: sans, muted
+          "prose-li:font-sans prose-li:text-base prose-li:text-muted-foreground prose-li:marker:text-muted-foreground/50",
+          // Blockquote: serif italic, brand border
+          "prose-blockquote:font-serif prose-blockquote:text-xl prose-blockquote:font-normal prose-blockquote:italic prose-blockquote:border-l-2 prose-blockquote:border-brand/50 prose-blockquote:pl-4 prose-blockquote:text-foreground/85",
+          // Links: foreground text, brand underline
+          "prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-a:decoration-brand/50 prose-a:transition-colors hover:prose-a:text-brand hover:prose-a:decoration-brand",
           // Strong — foreground weight
           "prose-strong:font-semibold prose-strong:text-foreground",
           proseInlineCodeSelector,
@@ -103,36 +108,52 @@ export default function PostLayout({
           "[&_table]:!my-0 [&_thead]:!border-none [&_tr]:!border-none [&_th]:!px-4 [&_th]:!py-3 [&_td]:!px-4 [&_td]:!py-3",
         ].join(" ")}
       >
-        <h1 className="font-sans text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          {title}
-        </h1>
+        {/* Header sits outside prose so its rhythm is deliberate: room
+            under the stripe, title and dek tight, then a ruled meta row. */}
+        <header className="not-prose pb-2 pt-10 sm:pt-14">
+          <h1 className="font-serif text-4xl font-normal leading-[1.05] tracking-[-0.01em] text-foreground text-balance sm:text-5xl">
+            {title}
+          </h1>
 
-        {(date || readingTime?.text || (views !== undefined && views > 0)) && (
-          <div className="not-prose flex items-center gap-2 font-mono text-xs text-muted-foreground">
-            {date && (
-              <time dateTime={date}>
-                {new Date(date).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-            )}
-            {date && readingTime?.text && <span>·</span>}
-            {readingTime?.text && <span>{readingTime.text}</span>}
-            {(date || readingTime?.text) &&
-              views !== undefined &&
-              views > 0 && <span>·</span>}
-            {views !== undefined && views > 0 && (
-              <span>{formatViews(views)} views</span>
+          {summary && (
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted-foreground text-pretty sm:text-[17px]">
+              {summary}
+            </p>
+          )}
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+            <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+              {date && (
+                <time dateTime={date}>
+                  {new Date(date).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </time>
+              )}
+              {date && readingTime?.text && <span aria-hidden>·</span>}
+              {readingTime?.text && <span>{readingTime.text}</span>}
+              {(date || readingTime?.text) && views !== undefined && views > 0 && (
+                <span aria-hidden>·</span>
+              )}
+              {views !== undefined && views > 0 && <span>{formatViews(views)} views</span>}
+            </p>
+
+            {markdown && (
+              <PageActions slug={slug} markdown={markdown} markdownUrl={`${postUrl}.md`} />
             )}
           </div>
-        )}
+        </header>
 
-        {summary && (
-          <p className="font-mono text-sm leading-relaxed text-muted-foreground">
-            {summary}
-          </p>
+        {/* Answer first: the one paragraph a skimmer (or an LLM) needs. */}
+        {tldr && (
+          <blockquote className="not-prose my-8 border-l-2 border-brand pl-5">
+            <p className="text-lg font-medium leading-snug text-foreground text-pretty">{tldr}</p>
+            <footer className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              TL;DR
+            </footer>
+          </blockquote>
         )}
 
         {toc && toc.length > 0 && <TOCInline toc={toc} asDisclosure />}
@@ -140,11 +161,33 @@ export default function PostLayout({
         <div>{children}</div>
       </div>
 
-      {/* Contact */}
-      <ContactBar />
+      {/* Share: one quiet hairline row, mono label like the rest of the meta. */}
+      <div className="screen-line-top">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-4 px-4 py-2">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            Share this post
+          </p>
+          <PostShare url={postUrl} title={title} />
+        </div>
+      </div>
 
-      {/* Footer spacer */}
-      <div className="screen-line-top h-4 w-full" />
+      {/* Same closing panel as the homepage; a post can swap the pitch via
+          `cta` front matter. The blog layout already draws the side borders. */}
+      <Hatch />
+      <CTA
+        className="border-x-0"
+        source="blog-post"
+        {...(cta && { heading: cta.text, body: "", action: { label: cta.label, href: cta.href } })}
+      />
+      <Hatch />
     </>
+  )
+}
+
+function Hatch() {
+  return (
+    <div className="screen-line-top screen-line-bottom relative h-8 overflow-hidden">
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,hsl(var(--line))_0,hsl(var(--line))_1px,transparent_0,transparent_50%)] [background-size:10px_10px]" />
+    </div>
   )
 }

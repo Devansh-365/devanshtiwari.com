@@ -19,7 +19,7 @@ export default async function SkillsPage() {
   return (
     <div className="min-h-[60vh]">
       <div className="screen-line-bottom px-4">
-        <h1 className="text-3xl font-semibold leading-none tracking-tight">
+        <h1 className="font-serif text-4xl font-normal leading-none tracking-[-0.01em]">
           Skills
         </h1>
       </div>

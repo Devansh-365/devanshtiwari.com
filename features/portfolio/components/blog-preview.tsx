@@ -80,7 +80,7 @@ export async function BlogPreview() {
                       Scheduled
                     </span>
                   )}
-                  <h3 className="text-[15px] font-medium leading-snug group-hover:text-primary sm:text-base">{post.title}</h3>
+                  <h3 className="text-[15px] font-medium leading-snug transition-colors group-hover:text-brand sm:text-base">{post.title}</h3>
                   {isMedium && (
                     <ExternalLinkIcon className="h-3 w-3 shrink-0 text-muted-foreground" />
                   )}
@@ -132,7 +132,7 @@ export async function BlogPreview() {
         </div>
       </div>
       <div className="screen-line-top flex justify-center py-2">
-        <Link href="/blog" className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+        <Link href="/blog" className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:bg-brand/5 hover:text-brand">
           All Posts <ArrowRightIcon className="h-4 w-4" />
         </Link>
       </div>

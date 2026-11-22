@@ -8,7 +8,7 @@ import { generateWorkCollectionSchemas } from "@/lib/schema"
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Real products shipped for real clients. No case studies, actual systems running in production.",
+    "Client builds and my own products, each one shipped to real users.",
   alternates: { canonical: "/work" },
 }
 
@@ -27,15 +27,14 @@ export default function WorkPage() {
         />
       ))}
       <div className="screen-line-bottom px-4">
-        <h1 className="text-3xl font-semibold leading-none tracking-tight">
+        <h1 className="font-serif text-4xl font-normal leading-none tracking-[-0.01em]">
           Work
         </h1>
       </div>
 
       <div className="p-4">
         <p className="font-mono text-sm text-balance text-muted-foreground">
-          Real products shipped for real clients. No case studies, actual
-          systems running in production.
+          Client builds and my own products, each one shipped to real users.
         </p>
       </div>
 

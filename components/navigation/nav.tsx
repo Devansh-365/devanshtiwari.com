@@ -59,7 +59,7 @@ function NavLink({
       {active && (
         <motion.div
           layoutId="nav-active-indicator"
-          className="absolute -bottom-px left-0 right-0 h-px bg-foreground"
+          className="absolute -bottom-px left-0 right-0 h-px bg-brand"
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
         />
       )}

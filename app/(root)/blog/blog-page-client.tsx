@@ -97,7 +97,7 @@ export function BlogPageClient({ posts }: { posts: Post[] }) {
   return (
     <div className="min-h-svh">
       <div className="screen-line-bottom px-4">
-        <h1 className="text-3xl font-semibold leading-none tracking-tight">
+        <h1 className="font-serif text-4xl font-normal leading-none tracking-[-0.01em]">
           Blog
         </h1>
       </div>

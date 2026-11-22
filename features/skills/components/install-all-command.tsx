@@ -22,7 +22,7 @@ export function InstallAllCommand({ command }: { command: string }) {
     >
       <span className="truncate">$ {command}</span>
       {copied ? (
-        <CheckIcon className="h-4 w-4 shrink-0 text-green-500" />
+        <CheckIcon className="h-4 w-4 shrink-0 text-success" />
       ) : (
         <CopyIcon className="h-4 w-4 shrink-0" />
       )}
