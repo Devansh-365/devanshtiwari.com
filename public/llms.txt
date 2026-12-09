@@ -70,7 +70,7 @@ Each one is a full write-up in Markdown: problem, what was built, numbers, how i
 - [sheetforge](https://www.devanshtiwari.com/work/sheetforge.md): Google Sheets as a real backend. Serialized writes, idempotent retries, typed TypeScript SDKs generated live from your sheet's headers.
 - [Hisaab](https://www.devanshtiwari.com/work/hisaab.md): Open-source trading journal for Indian traders. Zero backend, zero signup. Built as acquisition funnel for Metis (past side project).
 - [Days Left](https://www.devanshtiwari.com/work/daysleft.md): macOS menu bar utility that makes the year's urgency visible: one number, always in front of you. Built on a market gap with 880K followers and no product.
-- [FreeLLM](https://www.devanshtiwari.com/work/freellm.md): OpenAI-compatible gateway that pools 6 free LLM tiers into one endpoint. Multi-key rotation, circuit breakers, response cache.
+- [FreeLLM](https://www.devanshtiwari.com/work/freellm.md): OpenAI-compatible gateway that pools 10 free LLM providers into one endpoint. When one rate-limits, the next one answers.
 - [ReplyGuy](https://www.devanshtiwari.com/work/replyguy.md): Chrome extension that scores every tweet in your feed, generates strategic replies using 6 named engagement strategies, and writes in your voice.
 - [BuzzWav](https://www.devanshtiwari.com/work/buzzwav.md): AI-powered Reddit analytics that turns subreddit discussions into content ideas. Real-time dashboard, vector search, trend detection.
 - [CompetitorFinder](https://www.devanshtiwari.com/work/competitorfinder.md): Find competitors for any business across JustDial, IndiaMART, and Google Maps. AI-generated search queries, parallel scraping, export to Excel.
