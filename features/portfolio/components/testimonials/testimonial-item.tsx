@@ -18,9 +18,7 @@ export function TestimonialItem({
   authorTagline,
   url,
   quote,
-  size = "md",
 }: Testimonial & { className?: string; size?: "md" | "lg" }) {
-  const isLarge = size === "lg"
   const Wrapper = url && url !== "#" ? "a" : "div"
   const linkProps =
     url && url !== "#"
@@ -31,44 +29,33 @@ export function TestimonialItem({
     <Wrapper
       {...linkProps}
       className={cn(
-        "flex h-full flex-col rounded-xl border border-line bg-card transition-colors duration-200 ease-out hover:border-brand/30",
-        isLarge ? "p-5 sm:p-6" : "p-5",
+        "hover-card group flex h-full flex-col gap-4 px-6 py-5",
         className
       )}
     >
-      <span aria-hidden className="block h-7 font-serif text-6xl leading-[0.9] text-brand">
-        &ldquo;
-      </span>
-      <p
-        className={cn(
-          "font-serif leading-snug text-foreground text-pretty",
-          isLarge ? "text-xl sm:text-[1.7rem]" : "text-[17px] sm:text-lg"
-        )}
-      >
+      <p className="text-sm leading-6 text-muted-foreground transition-colors duration-200 text-pretty group-hover:text-foreground/90">
         {quote}
       </p>
 
-      <div className={cn("mt-auto flex items-center gap-2", isLarge ? "pt-5" : "pt-4")}>
+      <div className="mt-auto flex items-center gap-3">
         {authorAvatar ? (
           <Image
             src={authorAvatar}
             alt={authorName}
-            width={24}
-            height={24}
-            className="h-6 w-6 rounded-full"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full"
             unoptimized
           />
         ) : (
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-[10px] font-medium text-muted-foreground">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-foreground/[0.04] font-mono text-xs font-medium text-muted-foreground">
             {getInitials(authorName)}
           </div>
         )}
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium">{authorName}</p>
+          <p className="truncate text-sm font-medium">{authorName}</p>
           {authorTagline && (
-            <p className="truncate text-[10px] text-muted-foreground">
-              {authorTagline}
-            </p>
+            <p className="truncate font-mono text-xs text-muted-foreground">{authorTagline}</p>
           )}
         </div>
       </div>

@@ -4,6 +4,7 @@ import {
   ArrowDownIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  ArrowUpRightIcon,
   ChevronDownIcon,
   CircleAlertIcon,
   ExternalLinkIcon,
@@ -13,9 +14,10 @@ import {
   TrendingUpIcon,
 } from "lucide-react"
 import { Tag } from "@/components/ui/tag"
-import { ContactBar } from "@/components/contact/contact-bar"
+import { CTA } from "@/features/portfolio/components/cta"
 import { cn } from "@/lib/utils"
 import { toneAt, toneClass } from "@/lib/tones"
+import { Doodle, type DoodleName } from "@/components/icons/doodle"
 import { ProjectThumbnail } from "./project-thumbnail"
 import { HighlightedText } from "./highlighted-text"
 import { StatusBadge } from "./status-badge"
@@ -66,9 +68,13 @@ function countWords(...parts: Array<string | undefined>) {
   return parts.join(" ").split(/\s+/).filter(Boolean).length
 }
 
-function SectionHeading({ label }: { label: string }) {
+// Same title bar as the homepage panels: tinted strip, drawn icon, 24px edge.
+// `plain` is for headings nested inside a section (the write-up).
+function SectionHeading({ label, icon, plain }: { label: string; icon?: DoodleName; plain?: boolean }) {
+  if (plain) return <h3 className="mb-4 text-base font-semibold tracking-tight">{label}</h3>
   return (
-    <h2 className="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+    <h2 data-doodle-trigger className="-mx-6 -mt-6 mb-6 flex items-center gap-2.5 border-b border-line bg-foreground/[0.03] px-6 py-2 text-base font-semibold tracking-tight">
+      {icon && <Doodle name={icon} className="h-[26px] w-[26px] text-foreground/80" />}
       {label}
     </h2>
   )
@@ -79,7 +85,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
   const leadStats = project.stats?.slice(0, 4) ?? []
   const moreStats = project.stats?.slice(4) ?? []
   // One size per row, so a long value doesn't leave its neighbours mismatched.
-  const leadSize = Math.max(0, ...leadStats.map((s) => s.value.length)) > 8 ? "text-3xl" : "text-4xl"
+  const leadSize = Math.max(0, ...leadStats.map((s) => s.value.length)) > 8 ? "text-2xl" : "text-3xl"
   const features = project.features ?? []
   const ops = project.operations
 
@@ -97,13 +103,13 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
   return (
     <div className={toneClass(projectTone(project))}>
       {/* Back link */}
-      <div className="flex items-center justify-between p-2 pl-4">
+      <div className="flex items-center justify-between border-b border-line px-6 py-2.5">
         <Link
           href="/work"
-          className="inline-flex cursor-pointer items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="group inline-flex cursor-pointer items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowLeftIcon className="h-4 w-4" />
-          Work
+          <ArrowLeftIcon className="h-4 w-4 transition-transform duration-200 ease-out-strong group-hover:-translate-x-0.5" />
+          All work
         </Link>
 
         <div className="flex items-center gap-2">
@@ -112,7 +118,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line px-2.5 font-mono text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <GithubIcon className="h-3.5 w-3.5" />
               Source
@@ -123,7 +129,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line px-2.5 font-mono text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <PlayIcon className="h-3.5 w-3.5" />
               Demo
@@ -134,7 +140,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-foreground px-2.5 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90"
+              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-brand px-2.5 text-xs font-medium text-brand-foreground transition-opacity hover:opacity-90"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               Live
@@ -143,13 +149,11 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
         </div>
       </div>
 
-      <Hatch />
-
       {/* Header: what it is, in one line. Same shape as a blog post header,
           including the Copy page / Open in AI menu. */}
-      <header className="px-4 pb-5 pt-6">
+      <header className="px-6 pb-6 pt-8">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-serif text-4xl font-normal leading-[1.05] tracking-[-0.01em] sm:text-5xl">
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             {project.title}
           </h1>
           {project.status && <StatusBadge status={project.status} />}
@@ -182,7 +186,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
           {leadStats.map((stat, i) => {
             const value = (
               <span
-                className={cn("block truncate font-serif leading-none tabular-nums", leadSize)}
+                className={cn("block truncate font-semibold leading-none tracking-tight tabular-nums", leadSize)}
                 title={stat.value}
               >
                 {stat.value}
@@ -193,7 +197,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
               <div
                 key={stat.label}
                 className={cn(
-                  "flex min-w-0 flex-col-reverse bg-tone-wash px-4 py-5",
+                  "flex min-w-0 flex-col-reverse bg-tone-wash px-6 py-5",
                   // An odd last cell spans the row on phones instead of leaving a gap.
                   leadStats.length % 2 === 1 && i === leadStats.length - 1 && "col-span-2 sm:col-span-1"
                 )}
@@ -223,7 +227,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
       {project.glance && <Story glance={project.glance} />}
 
       {project.thumbnail && (
-        <div className="screen-line-top px-4 py-4">
+        <div className="screen-line-top px-6 py-4">
           <ProjectThumbnail
             src={project.thumbnail}
             alt={project.title}
@@ -236,8 +240,8 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
 
       {/* Features as one-line tiles */}
       {features.length > 0 && (
-        <section className="screen-line-top px-4 py-6">
-          <SectionHeading label="What it does" />
+        <section className="screen-line-top px-6 py-6">
+          <SectionHeading label="What it does" icon="cog" />
           <ul
             className={cn(
               "grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line",
@@ -271,8 +275,8 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
 
       {/* How it runs: step diagrams and guardrail chips */}
       {ops && (
-        <section className="screen-line-top px-4 py-6">
-          <SectionHeading label={ops.heading} />
+        <section className="screen-line-top px-6 py-6">
+          <SectionHeading label={ops.heading} icon="gauge" />
           <p className="max-w-[62ch] text-sm leading-relaxed text-muted-foreground text-pretty">
             <HighlightedText text={ops.intro} />
           </p>
@@ -281,7 +285,7 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
 
           {ops.limits && ops.limits.length > 0 && (
             <div className="mt-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 Guardrails
               </p>
               <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -300,14 +304,15 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
       )}
 
       {/* Tech stack */}
-      <div className="screen-line-top px-4 py-6">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Tech Stack
+      <div className="screen-line-top px-6 py-6">
+        <div data-doodle-trigger className="-mx-6 -mt-6 mb-6 flex items-center justify-between border-b border-line bg-foreground/[0.03] px-6 py-2 text-base font-semibold tracking-tight">
+          <h2 className="flex items-center gap-2.5">
+            <Doodle name="data" className="h-[26px] w-[26px] text-foreground/80" />
+            Tech stack
           </h2>
           <Link
             href="/work"
-            className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground transition-colors hover:text-foreground"
           >
             All projects
             <ArrowRightIcon className="h-3 w-3" />
@@ -351,15 +356,16 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
       {/* Layer 3: everything else, for readers who want depth. Still in the
           HTML for search engines and LLMs, just folded away. */}
       <details className="group screen-line-top">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 transition-colors duration-200 hover:bg-tone/[0.05] [&::-webkit-details-marker]:hidden">
-          <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-medium text-foreground">Read the full write-up</span>
+        <summary data-doodle-trigger className="flex cursor-pointer list-none items-center justify-between gap-4 bg-foreground/[0.03] px-6 py-2 transition-colors duration-200 hover:bg-foreground/[0.06] [&::-webkit-details-marker]:hidden">
+          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <Doodle name="pencil" className="h-[26px] w-[26px] text-foreground/80" />
+            <span className="text-base font-semibold tracking-tight text-foreground">Read the full write-up</span>
             <span className="font-mono text-xs text-muted-foreground">{readMinutes} min read</span>
           </span>
           <ChevronDownIcon className="h-4 w-4 shrink-0 text-tone transition-transform duration-200 group-open:rotate-180" />
         </summary>
 
-        <div className="space-y-8 px-4 pb-8 pt-2">
+        <div className="space-y-8 border-t border-line px-6 pb-8 pt-6">
           <WriteupBlock label="The problem">
             <p className="text-sm leading-relaxed text-muted-foreground">
               <HighlightedText text={project.problem} />
@@ -474,8 +480,8 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
         const related = getRelatedProjects(project)
         if (related.length === 0) return null
         return (
-          <div className="screen-line-top px-4 py-6">
-            <SectionHeading label="Related Projects" />
+          <div className="screen-line-top px-6 py-6">
+            <SectionHeading label="Related projects" icon="parcel" />
             <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
               {related.map((rel) => (
                 <Link
@@ -483,22 +489,19 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
                   href={`/work/${rel.slug}`}
                   className={cn(
                     toneClass(projectTone(rel)),
-                    "group relative flex flex-col gap-1.5 bg-background p-4 transition-colors duration-200 hover:bg-tone-wash"
+                    "group relative flex cursor-pointer flex-col gap-1 bg-background p-4 transition-colors duration-200 hover:bg-tone-wash"
                   )}
                 >
                   <span
                     aria-hidden
                     className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-tone transition-transform duration-300 ease-out-strong group-hover:scale-x-100"
                   />
-                  <span className="flex items-center gap-2 font-mono text-sm font-medium text-foreground transition-colors group-hover:text-tone">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-tone" />
+                  <span className="flex items-center justify-between gap-2 text-sm font-semibold tracking-tight text-foreground transition-colors group-hover:text-tone">
                     {rel.title}
+                    <ArrowUpRightIcon aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50 transition-[transform,color] duration-200 ease-out-strong group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-tone" />
                   </span>
-                  <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                  <span className="line-clamp-2 text-sm leading-6 text-muted-foreground">
                     {rel.oneLiner}
-                  </span>
-                  <span className="mt-auto font-mono text-xs text-muted-foreground/60 transition-colors group-hover:text-muted-foreground">
-                    View project
                   </span>
                 </Link>
               ))}
@@ -507,21 +510,13 @@ export function ProjectDetail({ project }: { project: WorkProject }) {
         )
       })()}
 
-      {/* Contact */}
-      <ContactBar />
-
-      {/* Footer spacer */}
-      <div className="screen-line-top h-4 w-full" />
+      <CTA className="border-x-0 border-t border-line" source="case-study" showOffers />
     </div>
   )
 }
 
 function Hatch() {
-  return (
-    <div className="screen-line-top screen-line-bottom relative h-8 overflow-hidden">
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,hsl(var(--tone)/0.35)_0,hsl(var(--tone)/0.35)_1px,transparent_0,transparent_50%)] [background-size:10px_10px]" />
-    </div>
-  )
+  return <div aria-hidden className="h-8" />
 }
 
 function Story({ glance }: { glance: ProjectGlance }) {
@@ -534,13 +529,13 @@ function Story({ glance }: { glance: ProjectGlance }) {
           <li
             key={beat.key}
             className={cn(
-              "relative px-4 py-5",
+              "relative px-6 py-5",
               !last && "border-b border-line sm:border-b-0 sm:border-r"
             )}
           >
             <h2
               className={cn(
-                "flex items-center gap-2 font-mono text-[11px] font-normal uppercase tracking-[0.14em]",
+                "flex items-center gap-2 text-xs font-medium",
                 beat.key === "result" ? "text-tone" : "text-muted-foreground"
               )}
             >
@@ -624,7 +619,7 @@ function Flow({ flow }: { flow: ProjectFlow }) {
 function WriteupBlock({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section>
-      <SectionHeading label={label} />
+      <SectionHeading label={label} plain />
       {children}
     </section>
   )

@@ -80,7 +80,7 @@ const TECH_ICON_MAP: Record<string, string> = {
   "ElevenLabs ConvAI": "elevenlabs",
 
   // Testing / Automation
-  "Playwright": "playwright",
+  // Simple Icons dropped Playwright; the chip shows text only.
   "Puppeteer": "puppeteer",
 
   // Real-time / Comms

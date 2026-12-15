@@ -118,11 +118,8 @@
  * picked at runtime from data.
  */
 .tone-brand { --tone: var(--brand); }
-.tone-ember { --tone: var(--ember); }
-.tone-ochre { --tone: var(--ochre); }
-.tone-sage { --tone: var(--sage); }
-.tone-teal { --tone: var(--teal); }
-.tone-rose { --tone: var(--rose); }
+/* One accent system: every project tone resolves to the brand color. */
+.tone-ember, .tone-ochre, .tone-sage, .tone-teal, .tone-rose { --tone: var(--brand); }
 
 @layer base {
   * {
@@ -419,4 +416,370 @@ body::after {
 .menu-in { animation: menu-in 160ms var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   .menu-in { animation: none; }
+}
+
+/*
+ * Homepage personality layer (experiment, Dec 2026).
+ * Pixel band twinkle, icon wiggle on hover, waving hand, margin-note draw-in.
+ */
+.pixel-twinkle {
+  animation: pixel-twinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes pixel-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.group:hover .hover-wiggle {
+  animation: wiggle 500ms var(--ease-out) both;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg) scale(1.08); }
+  55% { transform: rotate(8deg) scale(1.08); }
+  80% { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.wave-hand {
+  display: inline-block;
+  transform-origin: 70% 75%;
+  animation: wave-hand 2.4s ease-in-out 1.2s 2;
+}
+
+.wave-hand:hover {
+  animation: wave-hand 1.2s ease-in-out;
+}
+
+@keyframes wave-hand {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* Hand-drawn arrows draw themselves once when the note fades in. */
+.note-arrow path {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: note-draw 900ms var(--ease-out) 400ms forwards;
+}
+
+@keyframes note-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-twinkle,
+  .wave-hand,
+  .wave-hand:hover,
+  .group:hover .hover-wiggle { animation: none; }
+  .note-arrow path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* Dotted paper behind the column (homepage). */
+.bg-dots {
+  background-image: radial-gradient(hsl(var(--muted-foreground) / 0.22) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/*
+ * Card hover, shared by every row and tile on the homepage: a diagonal hatch
+ * fades in behind the content, a brand-colored rule draws across the top
+ * edge, and any .hover-icon inside lifts and tilts. Pointer devices only.
+ */
+.hover-card {
+  position: relative;
+  isolation: isolate;
+}
+.hover-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    135deg,
+    hsl(var(--muted-foreground) / 0.16) 0 1px,
+    transparent 1px 7px
+  );
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+.hover-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, hsl(var(--brand) / 0.8), transparent);
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 220ms var(--ease-out), transform 450ms var(--ease-out);
+}
+.hover-icon {
+  transition: transform 320ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover-card:hover::before,
+  .hover-card:focus-visible::before { opacity: 1; }
+  .hover-card:hover::after,
+  .hover-card:focus-visible::after { opacity: 1; transform: none; }
+  .hover-card:hover .hover-icon {
+    transform: translateY(-2px) rotate(-6deg) scale(1.06);
+    border-color: hsl(var(--brand) / 0.4);
+    background-color: hsl(var(--brand) / 0.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-card::after { transform: none; }
+  .hover-card:hover .hover-icon { transform: none; }
+}
+
+/* Hover preview card for project rows: a dotted paper polaroid. */
+.polaroid {
+  background-color: hsl(var(--card));
+  background-image: radial-gradient(hsl(var(--muted-foreground) / 0.2) 0.7px, transparent 0.9px);
+  background-size: 5px 5px;
+  box-shadow:
+    0 0 0 1px hsl(var(--line)),
+    0 24px 48px -20px rgb(0 0 0 / 0.5),
+    0 8px 16px -8px rgb(0 0 0 / 0.25);
+}
+
+.hatch-cover {
+  background-image: repeating-linear-gradient(135deg, hsl(var(--tone) / 0.12) 0 1px, transparent 1px 8px);
+}
+
+/* ---------- Doodles (components/icons/doodle.tsx) ---------- */
+/* Outline draws in once on view; brand accents fill after their stroke. */
+.doodle [data-d] {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 650ms cubic-bezier(0.2, 0, 0, 1) calc(var(--i, 0) * 90ms);
+}
+.doodle [data-fill] {
+  fill: hsl(var(--brand));
+  fill-opacity: 0;
+  stroke: hsl(var(--brand));
+  transition:
+    stroke-dashoffset 650ms cubic-bezier(0.2, 0, 0, 1) calc(var(--i, 0) * 90ms),
+    fill-opacity 300ms ease-out calc(var(--i, 0) * 90ms + 450ms);
+}
+.doodle[data-drawn] [data-d] { stroke-dashoffset: 0; }
+.doodle[data-drawn] [data-fill] { fill-opacity: 1; }
+
+/* Motions: play once after drawing, and again on hover of the trigger. */
+.doodle g, .doodle [data-d] { transform-box: fill-box; transform-origin: center; }
+.doodle[data-play] .dd-hop { animation: dd-hop 600ms cubic-bezier(0.2, 0, 0, 1); }
+.doodle[data-play] .dd-twinkle { animation: dd-twinkle 700ms ease-out; }
+.doodle[data-play] .dd-spin { animation: dd-spin 900ms cubic-bezier(0.2, 0, 0, 1); }
+.doodle[data-play] .dd-beat { animation: dd-beat 800ms ease-out; }
+.doodle .dd-wave { transform-origin: left center; }
+.doodle[data-play] .dd-wave { animation: dd-wave 900ms ease-in-out; }
+.doodle .dd-scribble { transform-origin: 20% 80%; }
+.doodle[data-play] .dd-scribble { animation: dd-scribble 700ms ease-in-out; }
+.doodle[data-play] .dd-pulse-1 { animation: dd-pop 400ms ease-out; }
+.doodle[data-play] .dd-pulse-2 { animation: dd-pop 400ms ease-out 150ms; }
+.doodle[data-play] .dd-pulse-3 { animation: dd-pop 400ms ease-out 300ms; }
+.doodle[data-play] .dd-fly { animation: dd-fly 1100ms cubic-bezier(0.5, 0, 0.2, 1); }
+.doodle[data-play] .dd-lift-2 { animation: dd-lift 500ms ease-out 80ms; }
+.doodle[data-play] .dd-lift-3 { animation: dd-lift 500ms ease-out; }
+.doodle[data-play] .dd-launch { animation: dd-launch 900ms cubic-bezier(0.2, 0, 0, 1); }
+.doodle[data-play] .dd-flame { animation: dd-flame 300ms ease-in-out 3; transform-origin: top center; }
+.doodle .dd-needle { transform-origin: 0% 100%; }
+.doodle[data-play] .dd-needle { animation: dd-needle 900ms cubic-bezier(0.2, 0, 0, 1); }
+
+@keyframes dd-hop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-3px) rotate(-4deg); } 65% { transform: translateY(0.5px); } }
+@keyframes dd-twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.5) rotate(45deg); } }
+@keyframes dd-spin { from { transform: rotate(0); } to { transform: rotate(90deg); } }
+@keyframes dd-beat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.25); } 40% { transform: scale(0.95); } 60% { transform: scale(1.15); } }
+@keyframes dd-wave { 0%, 100% { transform: skewY(0) scaleX(1); } 25% { transform: skewY(-12deg) scaleX(0.85); } 50% { transform: skewY(8deg) scaleX(1.05); } 75% { transform: skewY(-6deg) scaleX(0.92); } }
+@keyframes dd-scribble { 0%, 100% { transform: rotate(0) translate(0); } 25% { transform: rotate(-8deg) translate(-1px, 0); } 50% { transform: rotate(6deg) translate(1px, 0); } 75% { transform: rotate(-4deg); } }
+@keyframes dd-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes dd-fly {
+  0% { transform: translate(0, 0); opacity: 1; }
+  40% { transform: translate(18px, -14px) rotate(8deg); opacity: 0; }
+  41% { transform: translate(-18px, 14px); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes dd-lift { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } }
+@keyframes dd-launch { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-4px); } 75% { transform: translateY(0.5px); } }
+@keyframes dd-flame { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.4); } }
+@keyframes dd-needle { 0% { transform: rotate(0); } 35% { transform: rotate(-95deg); } 100% { transform: rotate(0); } }
+
+/* GitHub graph: dots fill in once, left to right, when the graph is seen. */
+.gh-graph rect[data-level] { opacity: 0; transform: scale(0.4); }
+.gh-graph[data-in] rect[data-level] {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 300ms ease-out calc(var(--w, 0) * 12ms + var(--d, 0) * 25ms),
+    transform 300ms cubic-bezier(0.2, 0, 0, 1) calc(var(--w, 0) * 12ms + var(--d, 0) * 25ms);
+}
+.gh-graph[data-in] rect[data-level]:hover { transform: scale(1.25); transition-delay: 0ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle [data-d], .doodle [data-fill] { stroke-dashoffset: 0; transition: none; }
+  .doodle [data-fill] { fill-opacity: 1; }
+  .doodle *, .doodle g { animation: none !important; }
+  .gh-graph rect[data-level] { opacity: 1; transform: none; transition: none !important; }
+}
+
+/* ---------- Space backdrop (components/effects/space-backdrop.tsx) ---------- */
+.space-backdrop { animation: space-in 900ms ease-out both; }
+@keyframes space-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Star layers are taller than the viewport so drifting never shows an edge. */
+.space-layer { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 240px); }
+.space-obj { position: absolute; }
+.space-obj svg, .space-comet svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.space-twinkle { animation: space-twinkle 4.5s ease-in-out infinite; animation-delay: var(--tw, 0s); }
+@keyframes space-twinkle { 0%, 100% { opacity: var(--a, 1); } 50% { opacity: 0.15; } }
+
+.space-float { animation: space-float 8s ease-in-out infinite; }
+@keyframes space-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(3deg); } }
+.space-spin { animation: space-spin 40s linear infinite; }
+.space-spin-slow { animation: space-spin 30s linear infinite; }
+@keyframes space-spin { to { transform: rotate(360deg); } }
+.space-rock { animation: space-rock 10s ease-in-out infinite; transform-origin: center; }
+@keyframes space-rock { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* A comet that crosses the right margin every 14s, quiet the rest of the time. */
+.space-comet {
+  position: absolute;
+  top: 6vh;
+  right: max(12px, calc((100vw - 768px) / 2 * 0.15));
+  opacity: 0;
+  animation: space-comet 14s cubic-bezier(0.3, 0, 0.2, 1) infinite 3s;
+}
+@keyframes space-comet {
+  0% { opacity: 0; transform: translate(60px, -30px); }
+  4% { opacity: 1; }
+  14% { opacity: 0; transform: translate(-160px, 80px); }
+  100% { opacity: 0; transform: translate(-160px, 80px); }
+}
+
+/* Depth: near things drift up faster than far things as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .space-far, .space-near, .space-obj {
+    animation-name: space-drift;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+  }
+  .space-far { --travel: -80px; }
+  .space-near { --travel: -220px; }
+  @keyframes space-drift { from { translate: 0 0; } to { translate: 0 var(--travel); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-backdrop, .space-backdrop * { animation: none !important; }
+  .space-comet { display: none; }
+}
+
+/* ---------- Pixel space (components/effects/pixel-space.tsx) ---------- */
+/* Nebula: two layers drift opposite ways and breathe. */
+.sky-nebula-a { animation: sky-drift-a 26s ease-in-out infinite alternate; }
+.sky-nebula-b { animation: sky-drift-b 34s ease-in-out infinite alternate; }
+@keyframes sky-drift-a { from { transform: translate(-18px, -2px); opacity: 0.85; } to { transform: translate(18px, 3px); opacity: 1; } }
+@keyframes sky-drift-b { from { transform: translate(16px, 2px); opacity: 1; } to { transform: translate(-16px, -2px); opacity: 0.7; } }
+
+/* Planet: traces a slow orbit while its surface turns, one pixel at a time. */
+.sky-planet { animation: sky-orbit 36s ease-in-out infinite; }
+@keyframes sky-orbit {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(24px, -6px); }
+  50% { transform: translate(48px, 0); }
+  75% { transform: translate(24px, 6px); }
+}
+.sky-spots { animation: sky-spin 9s steps(24) infinite; }
+@keyframes sky-spin { from { transform: translateX(0); } to { transform: translateX(-144px); } }
+
+.sky-moon { animation: sky-bob 9s ease-in-out infinite; }
+@keyframes sky-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* Shooting star: streaks through every 11s, invisible the rest of the time. */
+.sky-shoot { opacity: 0; animation: sky-shoot 11s cubic-bezier(0.3, 0, 0.2, 1) infinite 2s; }
+@keyframes sky-shoot {
+  0% { opacity: 0; transform: translate(60px, -30px); }
+  3% { opacity: 1; }
+  12% { opacity: 0; transform: translate(-150px, 75px); }
+  100% { opacity: 0; transform: translate(-150px, 75px); }
+}
+
+/* Footer planet: craters rotate past; the atmosphere glows; a satellite crosses. */
+.planet-craters { animation: planet-turn 90s linear infinite; }
+@keyframes planet-turn { from { transform: translateX(0); } to { transform: translateX(-768px); } }
+.planet-air { animation: planet-glow 5s ease-in-out infinite; }
+@keyframes planet-glow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+.planet-satellite { animation: planet-sat 40s linear infinite; }
+@keyframes planet-sat {
+  0% { transform: translate(120px, 6px); opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { transform: translate(-680px, -6px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-space * { animation: none !important; }
+  .sky-shoot { opacity: 0; }
+}
+
+/* ---------- Experiment: "stone" theme ----------
+ * A creamy, greyish palette in place of terracotta. Turned on by the
+ * `theme-stone` class on <body> (app/layout.tsx); remove the class to go back.
+ */
+.theme-stone {
+  --background: 43 21% 93.5%;        /* #f2f0eb greige cream */
+  --foreground: 40 5% 11.8%;         /* #201f1d charcoal ink */
+  --muted: 40 15% 89%;               /* #e8e5df */
+  --muted-foreground: 40 4.4% 40.2%; /* #6b6862 */
+  --popover: 48 23% 96%;
+  --popover-foreground: 40 5% 11.8%;
+  --card: 48 23% 96%;                /* #f7f6f2 */
+  --card-foreground: 40 5% 11.8%;
+  --border: 40 15% 84%;
+  --input: 40 15% 84%;
+  --line: 40 15% 84%;                /* #dcd8d0 */
+  --primary: 40 5% 11.8%;
+  --primary-foreground: 43 21% 93.5%;
+  --secondary: 40 15% 89%;
+  --secondary-foreground: 40 5% 11.8%;
+  --accent: 40 17% 88%;
+  --accent-foreground: 40 5% 11.8%;
+  --brand: 41 8.7% 34%;              /* #5e594f warm graphite, white on it 7:1 */
+  --brand-foreground: 0 0% 100%;
+  --ring: 41 8.7% 34%;
+  --tone: var(--brand);
+}
+.dark .theme-stone {
+  --background: 60 4% 8.2%;          /* #161614 warm charcoal */
+  --foreground: 43 17% 90.4%;        /* #ebe8e1 stone cream */
+  --muted: 50 5% 11.6%;
+  --muted-foreground: 41 6% 61.4%;   /* #a39f96 */
+  --popover: 40 5.7% 10.4%;
+  --popover-foreground: 43 17% 90.4%;
+  --card: 40 5.7% 10.4%;             /* #1c1b19 */
+  --card-foreground: 43 17% 90.4%;
+  --border: 48 5.7% 17%;
+  --input: 48 5.7% 17%;
+  --line: 48 5.7% 17%;               /* #2e2d29 */
+  --primary: 43 17% 90.4%;
+  --primary-foreground: 60 4% 8.2%;
+  --secondary: 50 5% 11.6%;
+  --secondary-foreground: 43 17% 90.4%;
+  --accent: 48 7% 13.5%;
+  --accent-foreground: 43 17% 90.4%;
+  --brand: 39 20% 80%;               /* #d6cfc2 stone */
+  --brand-foreground: 60 4% 8.2%;
+  --ring: 39 20% 80%;
+  --tone: var(--brand);
 }

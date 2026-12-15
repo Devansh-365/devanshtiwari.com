@@ -3,11 +3,9 @@ import dynamic from "next/dynamic"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { WorkPreview } from "@/features/portfolio/components/work-preview"
 import { ScrollReveal } from "@/components/effects/scroll-reveal"
-import { cn } from "@/lib/utils"
+import { MarginNote } from "@/components/effects/margin-note"
 
-// Below-the-fold sections — code-split so framer-motion and other heavy deps
-// stay out of the initial JS chunk. ssr:true keeps HTML in the document so
-// SEO, OG previews, and no-JS rendering all work.
+// Below-the-fold sections are code-split; ssr stays on so the HTML is complete.
 const HowIWork = dynamic(() =>
   import("@/features/portfolio/components/how-i-work").then((m) => m.HowIWork)
 )
@@ -23,8 +21,8 @@ const BlogPreview = dynamic(() =>
 const GitHubContributions = dynamic(() =>
   import("@/features/portfolio/components/github-contributions").then((m) => m.GitHubContributions)
 )
-const CTA = dynamic(() =>
-  import("@/features/portfolio/components/cta").then((m) => m.CTA)
+const HomeContact = dynamic(() =>
+  import("@/features/portfolio/components/home/contact").then((m) => m.HomeContact)
 )
 
 export const metadata: Metadata = {
@@ -33,61 +31,59 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-full overflow-x-hidden md:max-w-3xl">
-      <ProfileHeader />
+    <>
 
-      {/* Work sits directly under the hero: visitors came for proof. It's
-          above the fold, so it renders plain (animation-timeline could leave
-          it stuck at opacity 0 on tall viewports) and is imported statically. */}
-      <WorkPreview />
-      <Line />
+      {/* -mt-14 pulls the pixel band up under the floating nav. The page
+          clips sideways overflow on small screens; from xl up the side
+          margins hold handwritten notes, so they must stay visible. */}
+      <div className="mx-auto -mt-14 max-w-full overflow-x-hidden border-x border-line bg-background md:max-w-3xl [&_[data-slot=panel]]:border-x-0 xl:overflow-x-visible">
+        <div className="relative">
+          <MarginNote side="right" className="top-40">
+            yep, that&apos;s me
+          </MarginNote>
+          <ProfileHeader />
+        </div>
 
-      <ScrollReveal delay={0.05}>
-        <HowIWork />
-      </ScrollReveal>
-      <Line />
+        <div className="relative">
+          <MarginNote className="top-4">things I&apos;ve shipped</MarginNote>
+          <WorkPreview />
+        </div>
 
-      <ScrollReveal delay={0.05}>
-        <Testimonials />
-      </ScrollReveal>
-      <Line />
+        <ScrollReveal delay={0.05}>
+          <HowIWork />
+        </ScrollReveal>
 
-      <ScrollReveal delay={0.05}>
-        <Experiences />
-      </ScrollReveal>
-      <Line />
+        <div className="relative">
+          <MarginNote className="top-4">kind words from clients</MarginNote>
+          <ScrollReveal delay={0.05}>
+            <Testimonials />
+          </ScrollReveal>
+        </div>
 
-      <ScrollReveal delay={0.05}>
-        <BlogPreview />
-      </ScrollReveal>
-      <Line />
+        <ScrollReveal delay={0.05}>
+          <Experiences />
+        </ScrollReveal>
 
-      <ScrollReveal delay={0.1}>
-        <GitHubContributions />
-      </ScrollReveal>
-      <Stripe />
+        <ScrollReveal delay={0.05}>
+          <BlogPreview />
+        </ScrollReveal>
 
-      <ScrollReveal delay={0.05}>
-        <CTA showOffers />
-      </ScrollReveal>
-      <Stripe />
-    </div>
+        <div className="relative">
+          <MarginNote side="right" className="top-4">
+            most days look like this
+          </MarginNote>
+          <ScrollReveal delay={0.05}>
+            <GitHubContributions />
+          </ScrollReveal>
+        </div>
+
+        <div className="relative">
+          <MarginNote className="top-4">say hi, I reply fast</MarginNote>
+          <ScrollReveal delay={0.05}>
+            <HomeContact />
+          </ScrollReveal>
+        </div>
+      </div>
+    </>
   )
-}
-
-function Stripe({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "relative flex h-8 w-full overflow-hidden border-x border-line",
-        "before:absolute before:inset-0 before:-z-[1]",
-        "before:bg-[repeating-linear-gradient(315deg,hsl(var(--line))_0,hsl(var(--line))_1px,transparent_0,transparent_50%)] before:[background-size:10px_10px]",
-        className
-      )}
-    />
-  )
-}
-
-function Line() {
-  return <div className="h-3 w-full border-x border-b border-line" />
 }

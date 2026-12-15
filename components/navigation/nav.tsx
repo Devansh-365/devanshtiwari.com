@@ -2,7 +2,6 @@
 
 import type { ComponentProps } from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
 
 import type { NavItem } from "@/types/nav"
 import { cn } from "@/lib/utils"
@@ -19,7 +18,7 @@ export function Nav({
   exactMatch?: boolean
 }) {
   return (
-    <nav className={cn("relative flex items-center gap-4", className)}>
+    <nav className={cn("relative flex items-center gap-1.5", className)}>
       {items.map(({ title, href, className }) => {
         const active = exactMatch
           ? activeId === href
@@ -49,20 +48,13 @@ function NavLink({
       data-active={active}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative pb-px font-mono text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground",
-        active && "text-foreground",
+        "relative flex h-8 items-center rounded-full border border-line bg-background/85 px-3 text-[13px] font-medium text-muted-foreground backdrop-blur transition-colors duration-200 hover:text-foreground",
+        active && "border-brand/40 bg-brand/15 text-brand hover:text-brand",
         className
       )}
       {...props}
     >
       {children}
-      {active && (
-        <motion.div
-          layoutId="nav-active-indicator"
-          className="absolute -bottom-px left-0 right-0 h-px bg-brand"
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        />
-      )}
     </Link>
   )
 }

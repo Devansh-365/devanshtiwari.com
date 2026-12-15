@@ -24,7 +24,7 @@ const TOCInline = ({
   asDisclosure = false,
   exclude = "",
 }: TOCInlineProps) => {
-  const [isOpen, setIsOpen] = useState(true)
+  const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
 
   const re = Array.isArray(exclude)
@@ -112,19 +112,20 @@ const TOCInline = ({
 
   if (asDisclosure) {
     return (
-      <div className="not-prose my-6 rounded-lg border border-line bg-muted/20">
+      <div className="not-prose my-6 overflow-hidden rounded-lg border border-line">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent/30"
+          className="flex w-full cursor-pointer items-center gap-3 bg-foreground/[0.03] px-4 py-2.5 text-left transition-colors hover:bg-foreground/[0.06]"
           aria-expanded={isOpen}
           aria-controls="toc-content"
         >
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-muted-foreground/15 bg-muted text-muted-foreground">
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line bg-background text-muted-foreground">
             <ListIcon className="h-3.5 w-3.5" />
           </div>
-          <span className="flex-1 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Table of Contents
+          <span className="flex-1 text-sm font-semibold text-foreground">
+            On this page
+            <span className="ml-2 font-mono text-xs font-normal text-muted-foreground">{filteredToc.length} sections</span>
           </span>
           <ChevronDownIcon
             className={cn(

@@ -87,7 +87,7 @@ export function ExperiencePositionItem({
             <IconComponent className="h-4 w-4" />
           </div>
 
-          <h4 className="flex-1 font-medium text-balance">
+          <h4 className="flex-1 text-sm font-medium text-balance">
             {position.title}
           </h4>
 
@@ -129,7 +129,7 @@ export function ExperiencePositionItem({
 
       <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
         {position.description && (
-          <ProseMono className="max-w-[68ch] pt-2 pl-9 font-sans text-[15px] leading-7">
+          <ProseMono className="max-w-[68ch] pt-2 pl-9 font-sans text-sm leading-6">
             <Markdown>{position.description}</Markdown>
           </ProseMono>
         )}

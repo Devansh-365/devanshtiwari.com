@@ -3,12 +3,12 @@ import { ExperiencePositionItem } from "./experience-position-item"
 
 export function ExperienceItem({ experience }: { experience: Experience }) {
   return (
-    <div id={`experience-${experience.id}`} className="screen-line-bottom scroll-mt-14 space-y-3 py-4">
+    <div id={`experience-${experience.id}`} className="scroll-mt-14 space-y-3 border-b border-line py-4 last:border-b-0">
       <div className="flex items-center gap-3">
         <div className="flex h-6 w-6 shrink-0 items-center justify-center select-none">
           <span className="flex h-2 w-2 rounded-full bg-muted-foreground/50 ring-4 ring-muted-foreground/10" />
         </div>
-        <h3 className="font-serif text-xl font-normal leading-snug">
+        <h3 className="text-sm font-semibold leading-snug">
           {experience.companyWebsite ? (
             <a className="cursor-pointer decoration-brand/60 underline-offset-4 transition-colors hover:text-brand hover:underline" href={experience.companyWebsite} target="_blank" rel="noopener">{experience.companyName}</a>
           ) : experience.companyName}

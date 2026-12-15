@@ -26,16 +26,16 @@ export function LiveClock() {
     <span
       role="timer"
       aria-label={`Current time: ${time[0]}:${time[1]} IST`}
-      className="inline-flex items-center gap-1.5 text-muted-foreground/40"
+      className="inline-flex items-center gap-1.5 text-muted-foreground/70"
       suppressHydrationWarning
     >
       <ClockIcon className="h-3 w-3" />
-      <span className="font-mono text-[11px] tabular-nums tracking-widest">
+      <span className="font-mono text-xs tabular-nums">
         {time[0]}
         <span className="motion-safe:animate-pulse">:</span>
         {time[1]}
       </span>
-      <span className="font-mono text-[10px] tracking-wider">IST</span>
+      <span className="font-mono text-xs">IST</span>
     </span>
   )
 }

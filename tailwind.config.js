@@ -124,6 +124,7 @@ module.exports = {
         sans: ["var(--font-sans)", ...fontFamily.sans],
         mono: ["var(--font-mono)", ...fontFamily.mono],
         serif: ["var(--font-serif)", ...fontFamily.serif],
+        hand: ["var(--font-hand)", "cursive"],
       },
       keyframes: {
         "accordion-down": {

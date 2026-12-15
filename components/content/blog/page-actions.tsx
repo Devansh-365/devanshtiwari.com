@@ -149,7 +149,7 @@ export function PageActions({
   }
 
   const button =
-    "inline-flex h-8 cursor-pointer items-center rounded-md border border-line bg-background font-mono text-xs font-medium text-foreground transition-colors duration-200 ease-out hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+    "inline-flex h-8 cursor-pointer items-center rounded-md border border-line bg-background text-xs font-medium text-foreground transition-colors duration-200 ease-out hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
 
   return (
     <div ref={rootRef} className="relative flex items-center gap-1.5">

@@ -45,20 +45,20 @@ export default function PostLayout({
   return (
     <>
       {/* Back link + nav */}
-      <div className="flex items-center justify-between p-2 pl-4">
+      <div className="flex items-center justify-between border-b border-line px-6 py-2.5">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowLeftIcon className="h-4 w-4" />
-          Blog
+          <ArrowLeftIcon className="h-4 w-4 transition-transform duration-200 ease-out-strong group-hover:-translate-x-0.5" />
+          All posts
         </Link>
 
         <div className="flex items-center gap-2">
           {prev && (
             <Link
               href={`/blog/${prev.slug}`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted-foreground transition-colors hover:text-foreground"
               title={`Previous: ${prev.title}`}
             >
               <ArrowLeftIcon className="h-4 w-4" />
@@ -68,7 +68,7 @@ export default function PostLayout({
           {next && (
             <Link
               href={`/blog/${next.slug}`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted-foreground transition-colors hover:text-foreground"
               title={`Next: ${next.title}`}
             >
               <ArrowRightIcon className="h-4 w-4" />
@@ -78,17 +78,15 @@ export default function PostLayout({
         </div>
       </div>
 
-      <Hatch />
-
       {/* Prose content area */}
       <div
         className={[
-          "prose prose-sm max-w-2xl mx-auto px-4 font-sans dark:prose-invert",
+          "prose prose-sm max-w-none px-6 font-sans dark:prose-invert",
           // Base text: sans, muted, 16px for long-form reading
           "text-base text-muted-foreground",
           // Headings: serif display (weight 400 is the only cut), foreground
-          "prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-[-0.01em] prose-headings:text-foreground",
-          "prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl",
+          "prose-headings:font-sans prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground",
+          "prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl",
           // Paragraphs: sans, muted, relaxed
           "prose-p:font-sans prose-p:text-base prose-p:leading-7 prose-p:text-muted-foreground prose-p:text-pretty",
           // Lists: sans, muted
@@ -110,8 +108,8 @@ export default function PostLayout({
       >
         {/* Header sits outside prose so its rhythm is deliberate: room
             under the stripe, title and dek tight, then a ruled meta row. */}
-        <header className="not-prose pb-2 pt-10 sm:pt-14">
-          <h1 className="font-serif text-4xl font-normal leading-[1.05] tracking-[-0.01em] text-foreground text-balance sm:text-5xl">
+        <header className="not-prose pb-2 pt-8">
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground text-balance sm:text-4xl">
             {title}
           </h1>
 
@@ -150,7 +148,7 @@ export default function PostLayout({
         {tldr && (
           <blockquote className="not-prose my-8 border-l-2 border-brand pl-5">
             <p className="text-lg font-medium leading-snug text-foreground text-pretty">{tldr}</p>
-            <footer className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            <footer className="mt-3 text-xs font-medium text-muted-foreground">
               TL;DR
             </footer>
           </blockquote>
@@ -161,10 +159,44 @@ export default function PostLayout({
         <div>{children}</div>
       </div>
 
+      {/* Keep reading: the next step for someone who got to the end. */}
+      {(prev || next) && (
+        <nav aria-label="More posts" className="mt-10 grid border-t border-line sm:grid-cols-2">
+          {[
+            prev && { label: "Previous post", post: prev, align: "left" as const },
+            next && { label: "Next post", post: next, align: "right" as const },
+          ]
+            .filter(Boolean)
+            .map((item) => {
+              const { label, post, align } = item as { label: string; post: { slug: string; title: string }; align: "left" | "right" }
+              return (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className={[
+                    "hover-card group flex cursor-pointer flex-col gap-1 px-6 py-5",
+                    align === "right" ? "sm:col-start-2 sm:items-end sm:text-right" : "",
+                    "border-b border-line last:border-b-0 sm:border-b-0 sm:[&:not(:last-child)]:border-r",
+                  ].join(" ")}
+                >
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                    {align === "left" && <ArrowLeftIcon aria-hidden className="h-3.5 w-3.5 transition-transform duration-200 ease-out-strong group-hover:-translate-x-0.5" />}
+                    {label}
+                    {align === "right" && <ArrowRightIcon aria-hidden className="h-3.5 w-3.5 transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5" />}
+                  </span>
+                  <span className="line-clamp-2 text-sm font-semibold tracking-tight transition-colors duration-200 group-hover:text-brand">
+                    {post.title}
+                  </span>
+                </Link>
+              )
+            })}
+        </nav>
+      )}
+
       {/* Share: one quiet hairline row, mono label like the rest of the meta. */}
       <div className="screen-line-top">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-4 px-4 py-2">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="flex items-center justify-between gap-4 px-6 py-3">
+          <p className="text-sm font-medium text-muted-foreground">
             Share this post
           </p>
           <PostShare url={postUrl} title={title} />
@@ -173,21 +205,13 @@ export default function PostLayout({
 
       {/* Same closing panel as the homepage; a post can swap the pitch via
           `cta` front matter. The blog layout already draws the side borders. */}
-      <Hatch />
       <CTA
-        className="border-x-0"
+        className="border-x-0 border-t border-line"
         source="blog-post"
         {...(cta && { heading: cta.text, body: "", action: { label: cta.label, href: cta.href } })}
+        showOffers
       />
-      <Hatch />
     </>
   )
 }
 
-function Hatch() {
-  return (
-    <div className="screen-line-top screen-line-bottom relative h-8 overflow-hidden">
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,hsl(var(--line))_0,hsl(var(--line))_1px,transparent_0,transparent_50%)] [background-size:10px_10px]" />
-    </div>
-  )
-}

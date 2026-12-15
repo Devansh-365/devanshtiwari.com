@@ -1,110 +1,67 @@
 import Link from "next/link"
 import { Github, Linkedin, Mail, RssIcon, Twitter } from "lucide-react"
 
-import { SITE_INFO, SOURCE_CODE_GITHUB_URL } from "@/lib/config"
-import { cn } from "@/lib/utils"
+import { SOURCE_CODE_GITHUB_URL } from "@/lib/config"
 import { LiveClock } from "@/components/effects/live-clock"
+import { FooterStatus } from "@/components/effects/footer-status"
+import { PixelPlanet } from "@/components/effects/pixel-space"
 
 export function SiteFooter() {
   return (
-    <footer className="w-full overflow-x-hidden px-2">
-      <div className="screen-line-top mx-auto border-x border-line pt-4 md:max-w-3xl">
-        <p className="mb-2 px-4 text-center font-mono text-[11px] text-muted-foreground/60">
-          <LiveClock />
-        </p>
+    <footer className="w-full overflow-x-hidden">
+      <div className="mx-auto border-x border-t border-line bg-background md:max-w-3xl">
+        {/* The finale: the rule I work by, what I'm doing right now, where it's made. */}
+        <div className="flex flex-col items-center gap-5 px-6 pb-10 pt-14 text-center">
+          <p className="font-serif text-3xl italic leading-tight tracking-tight sm:text-4xl">
+            Build it. Ship it. Keep it running.
+          </p>
 
-        <p className="mb-4 px-4 text-center font-mono text-sm text-balance text-muted-foreground">
-          Built by{" "}
-          <a
-            className="font-medium underline underline-offset-4 transition-colors hover:text-foreground"
-            href="https://twitter.com/devansh_0718"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Devansh Tiwari
-          </a>
-          . The source code is available on{" "}
-          <a
-            className="font-medium underline underline-offset-4 transition-colors hover:text-foreground"
-            href={SOURCE_CODE_GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-          .
-        </p>
+          <div className="flex flex-col items-center gap-1.5">
+            <FooterStatus />
+            <LiveClock />
+          </div>
 
-        <div className="screen-line-top screen-line-bottom flex w-full">
-          <div className="mx-auto flex items-center justify-center gap-3 border-x border-line bg-background px-4">
-            <Link
-              className="flex font-mono text-xs font-medium text-muted-foreground transition-colors hover:text-foreground max-sm:hidden"
-              href="/skills"
-              prefetch
-            >
-              skills
-            </Link>
-
-            <Separator className="max-sm:hidden" />
-
-            <Link
-              className="flex font-mono text-xs font-medium text-muted-foreground transition-colors hover:text-foreground max-sm:hidden"
-              href="/llms.txt"
-              target="_blank"
-              rel="noopener"
-              prefetch
-            >
-              llms.txt
-            </Link>
-
-            <Separator className="max-sm:hidden" />
-
-            <SocialLink
-              href="https://twitter.com/devansh_0718"
-              label="X / Twitter"
-            >
+          <nav aria-label="Elsewhere" className="flex items-center gap-1.5">
+            <SocialLink href="https://twitter.com/devansh_0718" label="X / Twitter">
               <Twitter className="h-4 w-4" />
             </SocialLink>
-
-            <Separator />
-
-            <SocialLink
-              href="https://github.com/Devansh-365"
-              label="GitHub"
-            >
+            <SocialLink href="https://github.com/Devansh-365" label="GitHub">
               <Github className="h-4 w-4" />
             </SocialLink>
-
-            <Separator />
-
-            <SocialLink
-              href="https://www.linkedin.com/in/devansh-tiwari-3342611a6/"
-              label="LinkedIn"
-            >
+            <SocialLink href="https://www.linkedin.com/in/devansh-tiwari-3342611a6/" label="LinkedIn">
               <Linkedin className="h-4 w-4" />
             </SocialLink>
-
-            <Separator />
-
-            <SocialLink
-              href="mailto:devanshtiwari365@gmail.com"
-              label="Email"
-            >
+            <SocialLink href="mailto:devanshtiwari365@gmail.com" label="Email">
               <Mail className="h-4 w-4" />
             </SocialLink>
-
-            <Separator />
-
-            <Link
-              className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
-              href="/rss"
-              prefetch
-            >
+            <SocialLink href="/rss" label="RSS">
               <RssIcon className="h-4 w-4" />
-              <span className="sr-only">RSS</span>
+            </SocialLink>
+          </nav>
+
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
+            <span className="max-sm:w-full">Made in India with lots of chai.</span>
+            <span aria-hidden className="text-line max-sm:hidden">·</span>
+            <Link className="transition-colors hover:text-foreground" href="/skills" prefetch>
+              skills
             </Link>
-          </div>
+            <span aria-hidden className="text-line">·</span>
+            <Link className="transition-colors hover:text-foreground" href="/llms.txt" target="_blank" rel="noopener">
+              llms.txt
+            </Link>
+            <span aria-hidden className="text-line">·</span>
+            <a
+              className="transition-colors hover:text-foreground"
+              href={SOURCE_CODE_GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              source
+            </a>
+          </p>
         </div>
+
+        <PixelPlanet className="h-32 sm:h-[180px]" />
       </div>
       <div className="pb-[env(safe-area-inset-bottom,0px)]">
         <div className="flex h-24 sm:h-2" />
@@ -122,19 +79,16 @@ function SocialLink({
   label: string
   children: React.ReactNode
 }) {
+  const external = href.startsWith("http")
   return (
     <a
-      className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
+      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-line text-muted-foreground transition-[color,border-color,transform] duration-150 ease-out hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand active:scale-[0.96]"
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
     >
       {children}
       <span className="sr-only">{label}</span>
     </a>
   )
-}
-
-function Separator({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex h-11 w-px bg-line", className)} {...props} />
 }

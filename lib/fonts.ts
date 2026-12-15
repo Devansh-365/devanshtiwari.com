@@ -2,6 +2,7 @@ import {
   Geist as FontSans,
   Geist_Mono as FontMono,
   Instrument_Serif as FontSerif,
+  Caveat as FontHand,
 } from "next/font/google"
 
 export const fontSans = FontSans({
@@ -21,4 +22,11 @@ export const fontSerif = FontSerif({
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-serif",
+})
+
+// Handwritten notes in the page margins (homepage). Decorative only.
+export const fontHand = FontHand({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-hand",
 })

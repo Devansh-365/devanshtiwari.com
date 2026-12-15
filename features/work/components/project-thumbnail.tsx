@@ -37,28 +37,10 @@ function ThumbnailStage({
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-xl bg-muted dark:bg-card ${ASPECT} ${className}`}
+      className={`relative overflow-hidden rounded-xl border border-line bg-foreground/[0.03] ${ASPECT} ${className}`}
     >
-      {/* Dot grid */}
-      <div
-        className="pointer-events-none absolute inset-0 dark:opacity-100"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, hsl(0 0% 0% / 0.04) 1px, transparent 1px)",
-          backgroundSize: "16px 16px",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 hidden dark:block"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, hsl(0 0% 100% / 0.07) 1px, transparent 1px)",
-          backgroundSize: "16px 16px",
-        }}
-      />
-
       {/* Bottom fade into stage bg */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-muted to-transparent dark:from-card" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-background/60 to-transparent" />
 
       {children}
     </div>

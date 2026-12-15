@@ -20,7 +20,7 @@ export function ContactActions({ size = "md", className, source, emailLabel }: C
   const trackingSource = source ?? (isSmall ? "contact-bar" : "cta")
 
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div className={cn("flex flex-wrap items-center gap-2", className)}>
       <MagneticButton>
         <a
           href={siteConfig.calUrl}
@@ -28,7 +28,7 @@ export function ContactActions({ size = "md", className, source, emailLabel }: C
           rel="noopener noreferrer"
           onClick={() => trackBookCall(trackingSource)}
           className={cn(
-            "inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-brand font-mono font-medium text-brand-foreground transition-opacity hover:opacity-90",
+            "inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-brand font-medium text-brand-foreground transition-opacity hover:opacity-90",
             isSmall ? "h-7 px-2.5 text-xs" : "h-9 gap-2 px-4 text-sm"
           )}
         >
@@ -42,7 +42,7 @@ export function ContactActions({ size = "md", className, source, emailLabel }: C
           href={`mailto:${siteConfig.email}`}
           onClick={() => trackEmailClick(trackingSource)}
           className={cn(
-            "inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-line font-mono font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand",
+            "inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-line font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand",
             isSmall ? "h-7 px-2.5 text-xs" : "h-9 gap-2 px-4 text-sm"
           )}
         >

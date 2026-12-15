@@ -3,7 +3,7 @@ import "@/styles/globals.css"
 import { Metadata } from "next"
 
 import { siteConfig } from "@/lib/config"
-import { fontMono, fontSans, fontSerif } from "@/lib/fonts"
+import { fontHand, fontMono, fontSans, fontSerif } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import { generateTestimonialReviews } from "@/lib/schema"
 import { TESTIMONIALS_1, TESTIMONIALS_2 } from "@/features/portfolio/data/testimonials"
@@ -11,6 +11,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { PageWrapper } from "@/components/layout/page-wrapper"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
+import { SpaceBackdrop } from "@/components/effects/space-backdrop"
 import { TailwindIndicator } from "@/components/theme/tailwind-indicator"
 import { ThemeProvider } from "@/components/theme/theme-provider"
 import { ScrollProgress } from "@/components/layout/scroll-progress"
@@ -208,15 +209,17 @@ export default function RootLayout({ children }: RootLayoutProps) {
         </head>
         <body
           className={cn(
-            "min-h-screen bg-background font-sans antialiased",
+            "theme-stone min-h-screen bg-background font-sans antialiased",
             fontSans.variable,
             fontMono.variable,
-            fontSerif.variable
+            fontSerif.variable,
+            fontHand.variable
           )}
         >
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
             <ScrollProgress />
             <div className="relative flex min-h-screen flex-col">
+              <SpaceBackdrop />
               <SiteHeader />
               <PageWrapper>
                 <main className="flex-1">
