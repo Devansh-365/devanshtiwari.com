@@ -40,7 +40,7 @@ export function SiteFooter() {
           </nav>
 
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
-            <span className="max-sm:w-full">Made in India with lots of chai.</span>
+            <span className="max-sm:w-full">© {new Date().getFullYear()} Devansh Tiwari</span>
             <span aria-hidden className="text-line max-sm:hidden">·</span>
             <Link className="transition-colors hover:text-foreground" href="/skills" prefetch>
               skills
