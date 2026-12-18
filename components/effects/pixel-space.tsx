@@ -24,7 +24,7 @@ const CREAM = (a: number) => `hsl(var(--foreground) / ${a})`
 const BRAND = (a: number) => `hsl(var(--brand) / ${a})`
 const BG = "hsl(var(--background))"
 
-function mulberry32(seed: number) {
+export function mulberry32(seed: number) {
   return () => {
     seed |= 0
     seed = (seed + 0x6d2b79f5) | 0
@@ -37,7 +37,7 @@ function mulberry32(seed: number) {
 type Pixel = { c: number; r: number; fill: string; twinkle?: number }
 
 /** Shaded sphere lit from the top left. Returns null outside the disc. */
-function sphere(c: number, r: number, cx: number, cy: number, rad: number) {
+export function sphere(c: number, r: number, cx: number, cy: number, rad: number) {
   const dx = (c - cx) / rad
   const dy = (r - cy) / rad
   const d2 = dx * dx + dy * dy
