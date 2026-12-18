@@ -70,9 +70,7 @@ export async function SiteHeader() {
             <div className="hidden rounded-full border border-line bg-background/85 backdrop-blur sm:block">
               <CommandMenu {...index} />
             </div>
-            <div className="rounded-full border border-line bg-background/85 backdrop-blur">
-              <ThemeToggle />
-            </div>
+            <ThemeToggle />
           </div>
         </div>
       </header>

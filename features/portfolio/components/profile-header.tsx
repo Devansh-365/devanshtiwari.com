@@ -30,7 +30,7 @@ export function ProfileHeader() {
             {USER.displayName}
             <span className="sr-only">, AI Product Engineer, freelance and consulting</span>
           </h1>
-          <span aria-hidden className="wave-hand -ml-1 cursor-default text-2xl leading-none">
+          <span aria-hidden data-symbiote-glyph className="wave-hand -ml-1 cursor-default text-2xl leading-none">
             👋
           </span>
           <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-line" />

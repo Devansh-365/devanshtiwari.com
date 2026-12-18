@@ -216,7 +216,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             fontHand.variable
           )}
         >
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <ThemeProvider attribute={["class", "data-theme"]} defaultTheme="dark" enableSystem>
             <ScrollProgress />
             <div className="relative flex min-h-screen flex-col">
               <SpaceBackdrop />

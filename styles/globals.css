@@ -783,3 +783,78 @@ body::after {
   --ring: 39 20% 80%;
   --tone: var(--brand);
 }
+
+/* ---------- Symbiote theme switch ----------
+ * Button styles adapted from Fold's Symbiote demo (static/symbiote/index.html,
+ * MIT, Copyright (c) 2026 Vishal Kaithoju). Moon on white in light; sun in
+ * white on a near-black disk once pressed, in dark, and on every frame of the
+ * sweep, including reversals. Dark strokes return only after light settles.
+ * The sweep canvases sit one step under the top so the copy of the button
+ * (.symbiote-ghost) can ride above them.
+ */
+body > canvas[data-symbiote] { z-index: 2147483646 !important; }
+.symbiote-btn {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  appearance: none;
+  background: #fff;
+  color: #101010;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.symbiote-btn[aria-pressed="true"],
+.symbiote-btn[data-pressed="true"],
+html[data-theme="dark"] .symbiote-btn,
+body:has(> canvas[data-symbiote]) .symbiote-btn {
+  background: #0a0a0a;
+  color: #fff;
+}
+body:has(> canvas[data-symbiote]) .symbiote-btn { box-shadow: 0 0 0 4px #0a0a0a; }
+.symbiote-btn:focus-visible,
+.symbiote-ghost[data-focus] { outline: 2px solid currentColor; outline-offset: 4px; }
+.symbiote-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.symbiote-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.symbiote-ring circle { stroke-width: 2; vector-effect: non-scaling-stroke; }
+.symbiote-sun { display: none; }
+.symbiote-btn[aria-pressed="true"] .symbiote-sun,
+.symbiote-btn[data-pressed="true"] .symbiote-sun,
+html[data-theme="dark"] .symbiote-btn:not([aria-pressed]):not([data-pressed]) .symbiote-sun { display: block; }
+.symbiote-btn[aria-pressed="true"] .symbiote-moon,
+.symbiote-btn[data-pressed="true"] .symbiote-moon,
+html[data-theme="dark"] .symbiote-btn:not([aria-pressed]):not([data-pressed]) .symbiote-moon { display: none; }
+.symbiote-ghost {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .symbiote-btn { transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
+  .symbiote-btn:active { transform: scale(.94); }
+}
+
+/* Symbiote wash colors. The sweep inverts the page with mix-blend-mode:
+ * difference, so a plain white wash turns the warm stone palette blue.
+ * spread  = light bg minus dark bg, so |wash - #f2f0eb| lands on #161614.
+ * retreat = as close to dark bg + light bg as 8 bits allow, kept warm.
+ */
+:root {
+  --symbiote-wash-spread: #dcdad7;
+  --symbiote-wash-retreat: #fffffa;
+}
+/* The emoji's hole is drawn upright, so hold the wave still during a sweep. */
+body:has(> canvas[data-symbiote]) .wave-hand { animation: none; }
